@@ -1,0 +1,83 @@
+{
+  "label": "v1.0-baseline",
+  "created_at": "2026-12-04T18:48:58+00:00",
+  "git_commit": "a35bf7514264a1d3da225213e7e8bda3c59306e1",
+  "note": "Frozen record of the shipped artifacts. v1 grouping was exact-text only; see reports/eval_v2.json for the near-duplicate-aware re-measurement.",
+  "data": {
+    "file": "data/customer_feedback.csv",
+    "sha256": "f65c8c128daffcef4324a9b0570e132b8eba704842ab6182b615847c1a5c692c",
+    "rows": 30000,
+    "unique_texts": 2154
+  },
+  "split": {
+    "method": "80/20 GroupShuffleSplit grouped by exact feedback_text",
+    "random_state": 42,
+    "train_rows": 24259,
+    "test_rows": 5741,
+    "train_unique_texts": 1723,
+    "test_unique_texts": 431,
+    "text_overlap": 0
+  },
+  "metrics": {
+    "sentiment": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    "complaint_type": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0
+    },
+    "priority": {
+      "accuracy": 0.48371363873889567,
+      "precision_macro": 0.46299513405016895,
+      "recall_macro": 0.47805162972703896,
+      "f1_macro": 0.4619608585207451
+    },
+    "priority_context": {
+      "accuracy": 0.4892875805608779,
+      "precision_macro": 0.4686207285617828,
+      "recall_macro": 0.48345381802176596,
+      "f1_macro": 0.4672002757122779
+    },
+    "priority_ann": {
+      "accuracy": 0.48597805260407595,
+      "precision_macro": 0.4585772136348727,
+      "recall_macro": 0.48010443086135557,
+      "f1_macro": 0.44279588653976615
+    }
+  },
+  "artifacts": {
+    "complaint_type_pipeline.joblib": {
+      "sha256": "0abaa9416a19b71a8e97531e5fc0d6568be8ff6dabba777b2af1d2eb0ddadb5b",
+      "bytes": 20064
+    },
+    "priority_ann.keras": {
+      "sha256": "37130ebf9676e3a6ce97c477507ca24241357b0a0e5acfeb4e6f66b5d07db2b5",
+      "bytes": 4678088
+    },
+    "priority_ann_classes.json": {
+      "sha256": "f0b1b31025390afc1e9815e734eff1a49e2bab78da8033e62dcaf3c8d31d89f8",
+      "bytes": 33
+    },
+    "priority_context_defaults.json": {
+      "sha256": "f509e5ec5de7417dfd704cfd134742d577ec7ced1014729fcea2f97231f02a60",
+      "bytes": 231
+    },
+    "priority_context_pipeline.joblib": {
+      "sha256": "3082f0c67d14a16d395fc6abb905a207e710494c8d4340b12641e21cb4b1979f",
+      "bytes": 36395
+    },
+    "priority_pipeline.joblib": {
+      "sha256": "1be4ce10d0ee0e4c764ed41abb83176164626cc163e69541b078c3ef993fab0c",
+      "bytes": 35055
+    },
+    "sentiment_pipeline.joblib": {
+      "sha256": "c3cc5778809495b32a812405dd90d557dd47b21ee27295698a2244e2830ba228",
+      "bytes": 35077
+    }
+  }
+}
