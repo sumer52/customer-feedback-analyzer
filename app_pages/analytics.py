@@ -1,4 +1,4 @@
-"""Dataset and model-quality analytics."""
+"""Analytics: interactive composition analysis with filters and export."""
 from __future__ import annotations
 
 import json
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-REPORTS = ROOT / "reports"
+from ui.theme import callout, heatmap, page_header, section  # noqa: E402
 
 
 @st.cache_data
@@ -22,94 +22,87 @@ def load_data() -> pd.DataFrame:
 
 @st.cache_data
 def load_report(name: str) -> dict | None:
-    path = REPORTS / name
+    path = ROOT / "reports" / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-st.title("Analytics")
-st.caption("Label structure in the supplied dataset and measured model quality on the v2 holdout.")
-
-frame = load_data()
-v2 = load_report("eval_v2.json")
-benchmark = load_report("nlp_benchmark_v2.json")
-
-overview = st.columns(4)
-overview[0].metric("Records", f"{len(frame):,}")
-overview[1].metric("Unique texts", f"{frame['feedback_text'].nunique():,}")
-overview[2].metric("Text repetition", f"{1 - frame['feedback_text'].nunique() / len(frame):.1%}")
-overview[3].metric(
-    "Texts with >1 priority label",
-    f"{v2['priority_label_structure']['multi_label_share']:.1%}" if v2 else "n/a",
+page_header(
+    "Analytics",
+    "Explore the supplied dataset. Every figure is computed from data/customer_feedback.csv.",
+    eyebrow="Insights",
 )
 
+frame = load_data()
+evaluation = load_report("eval_v2.json")
+
+with st.expander("Filters", expanded=True):
+    columns = st.columns(4)
+    sentiment_filter = columns[0].multiselect("Sentiment", sorted(frame["sentiment"].unique()))
+    priority_filter = columns[1].multiselect("Priority", ["Low", "Medium", "High"])
+    complaint_filter = columns[2].multiselect("Complaint type", sorted(frame["complaint_type"].unique()))
+    channel_filter = columns[3].multiselect("Channel", sorted(frame["channel"].unique()))
+
+filtered = frame
+for column, selection in (
+    ("sentiment", sentiment_filter),
+    ("priority", priority_filter),
+    ("complaint_type", complaint_filter),
+    ("channel", channel_filter),
+):
+    if selection:
+        filtered = filtered[filtered[column].isin(selection)]
+
+if filtered.empty:
+    st.warning("No rows match the selected filters.")
+    st.stop()
+
+metrics = st.columns(4)
+metrics[0].metric("Rows", f"{len(filtered):,}")
+metrics[1].metric("Unique texts", f"{filtered['feedback_text'].nunique():,}")
+metrics[2].metric("Median order value", f"{filtered['order_value'].median():.2f}")
+metrics[3].metric("Median tenure", f"{filtered['days_as_customer'].median():.0f} days")
+
+section("Distributions")
 left, right = st.columns(2)
 with left:
-    st.subheader("Priority distribution")
-    st.bar_chart(frame["priority"].value_counts().reindex(["Low", "Medium", "High"]))
-    st.subheader("Sentiment distribution")
-    st.bar_chart(frame["sentiment"].value_counts())
+    st.caption("Priority")
+    st.bar_chart(filtered["priority"].value_counts().reindex(["Low", "Medium", "High"]).dropna())
+    st.caption("Sentiment")
+    st.bar_chart(filtered["sentiment"].value_counts())
 with right:
-    st.subheader("Complaint categories")
-    st.bar_chart(frame["complaint_type"].value_counts())
-    st.subheader("Sentiment by complaint category")
-    st.bar_chart(pd.crosstab(frame["complaint_type"], frame["sentiment"]))
+    st.caption("Complaint category")
+    st.bar_chart(filtered["complaint_type"].value_counts())
+    st.caption("Channel")
+    st.bar_chart(filtered["channel"].value_counts())
 
-if v2:
-    st.divider()
-    st.subheader("Measured quality — v1 split vs v2 cluster-grouped split")
-    rows = []
-    mapping = {
-        "sentiment": "sentiment",
-        "complaint_type": "complaint_type",
-        "priority_text": "priority",
-        "priority_context": "priority_context",
-        "priority_ann": "priority_ann",
-    }
-    for name, old_name in mapping.items():
-        old = v2["old_split_reference"]["metrics"][old_name]
-        new = v2["models"][name]
-        rows.append(
-            {
-                "Model": name,
-                "v1 accuracy": round(old["accuracy"], 3),
-                "v2 accuracy": round(new["accuracy"], 3),
-                "v1 macro F1": round(old["f1_macro"], 3),
-                "v2 macro F1": round(new["f1_macro"], 3),
-            }
-        )
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+section("Cross-tabs")
+tab_complaint, tab_priority, tab_channel = st.tabs(
+    ["Complaint × sentiment", "Complaint × priority", "Channel × priority"]
+)
+with tab_complaint:
+    table = pd.crosstab(filtered["complaint_type"], filtered["sentiment"])
+    heatmap(table, index_name="complaint_type")
+with tab_priority:
+    table = pd.crosstab(filtered["complaint_type"], filtered["priority"])
+    heatmap(table, index_name="complaint_type")
+with tab_channel:
+    table = pd.crosstab(filtered["channel"], filtered["priority"])
+    heatmap(table, index_name="channel")
 
-    st.subheader("Priority has a hard ceiling on this dataset")
-    ceiling = v2["ceiling"]["priority"]
-    st.write(
-        f"Oracle majority-per-text ceiling: **accuracy {ceiling['accuracy']:.3f}, macro F1 "
-        f"{ceiling['f1_macro']:.3f}**. Best shipped priority model: **{max(v2['models'][name]['f1_macro'] for name in ('priority_text', 'priority_context', 'priority_ann')):.3f}** "
-        "macro F1. The remaining gap is irreducible label noise, not model capacity."
-    )
+section("Export")
+left, right = st.columns([2, 1])
+delimiter = right.selectbox("Delimiter", [",", ";", "|"], index=0)
+left.download_button(
+    f"Download summary ({len(filtered)} rows)",
+    filtered.to_csv(index=False, sep=delimiter).encode("utf-8"),
+    file_name="feedback_filtered.csv",
+    mime="text/csv",
+    width="stretch",
+)
 
-    st.subheader("Near-duplicate leakage check on the v2 split")
-    leak = v2["leakage_check"]
-    st.write(
-        f"Test texts with a train neighbour ≥ 0.90 cosine: **{leak['share_above_0_90']:.1%}** (by construction). "
-        f"Still ≥ 0.80: **{leak['share_above_0_80']:.1%}**, median best neighbour {leak['median']:.3f}. "
-        "The holdout therefore remains template-saturated; the paraphrase probe is the honest generalization signal."
-    )
-
-if benchmark:
-    st.divider()
-    st.subheader("Paraphrase probe (16 author-written, out-of-template sentences)")
-    probe = benchmark["paraphrase_probe"]["models"]
-    st.dataframe(
-        pd.DataFrame(
-            [
-                {"Model": name, "Accuracy": round(value["accuracy"], 3)}
-                for name, value in probe.items()
-            ]
-        ),
-        use_container_width=True,
-        hide_index=True,
-    )
-    st.caption(
-        "These sentences were written independently of the dataset templates. Low accuracy here means the "
-        "held-out score reflects template memorisation, not language understanding."
+if evaluation:
+    section("What the dataset cannot tell you")
+    callout(
+        "There are no timestamps in this dataset, so no trends, seasonality or SLA history can be "
+        "computed. Charts above describe composition only."
     )

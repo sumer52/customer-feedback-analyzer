@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "probability_threshold": 0.4097,
+  "margin_threshold": 0.08,
+  "high_priority_risk_threshold": 0.35,
+  "flag_missing_context": false,
+  "target_flagged_share": 0.20,
+  "derived_from": "reports/eval_v2.json (coverage-derived on the cluster-grouped holdout)",
+  "notes": "probability_threshold is overridden by FEEDBACK_REVIEW_THRESHOLD and by reports/eval_v2.json at load time when present."
+}

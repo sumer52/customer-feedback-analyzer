@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+notebooks
+data/tickets.db
+tests
+docs
+*.ipynb
+.env
+.pytest_cache

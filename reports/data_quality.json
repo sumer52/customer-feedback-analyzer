@@ -1,0 +1,212 @@
+{
+  "source": "data/customer_feedback.csv",
+  "sha256": "f65c8c128daffcef4324a9b0570e132b8eba704842ab6182b615847c1a5c692c",
+  "rows": 30000,
+  "columns": [
+    "feedback_id",
+    "feedback_text",
+    "sentiment",
+    "complaint_type",
+    "priority",
+    "channel",
+    "customer_type",
+    "order_value",
+    "days_as_customer"
+  ],
+  "schema": {
+    "feedback_id": "int-like identifier",
+    "feedback_text": "text",
+    "sentiment": "label",
+    "complaint_type": "label",
+    "priority": "label",
+    "channel": "category",
+    "customer_type": "category",
+    "order_value": "numeric",
+    "days_as_customer": "numeric"
+  },
+  "findings": [
+    {
+      "check": "missing_columns",
+      "severity": "ok",
+      "detail": "missing=[]",
+      "count": 0
+    },
+    {
+      "check": "unexpected_columns",
+      "severity": "ok",
+      "detail": "extra=[]",
+      "count": 0
+    },
+    {
+      "check": "null_cells",
+      "severity": "ok",
+      "detail": "cells with missing values",
+      "count": 0
+    },
+    {
+      "check": "duplicate_ids",
+      "severity": "ok",
+      "detail": "duplicated feedback_id values",
+      "count": 0
+    },
+    {
+      "check": "empty_text",
+      "severity": "ok",
+      "detail": "blank feedback_text rows",
+      "count": 0
+    },
+    {
+      "check": "very_short_text",
+      "severity": "ok",
+      "detail": "texts shorter than 3 characters",
+      "count": 0
+    },
+    {
+      "check": "invalid_labels_sentiment",
+      "severity": "ok",
+      "detail": "values outside ['Negative', 'Neutral', 'Positive']: []",
+      "count": 0
+    },
+    {
+      "check": "invalid_labels_complaint_type",
+      "severity": "ok",
+      "detail": "values outside ['Billing', 'Customer Service', 'Delivery', 'Packaging', 'Pricing', 'Product Quality', 'Returns & Refunds', 'Technical Issue']: []",
+      "count": 0
+    },
+    {
+      "check": "invalid_labels_priority",
+      "severity": "ok",
+      "detail": "values outside ['High', 'Low', 'Medium']: []",
+      "count": 0
+    },
+    {
+      "check": "invalid_category_channel",
+      "severity": "ok",
+      "detail": "values outside ['Email', 'In-Store', 'Mobile App', 'Phone', 'Website']: []",
+      "count": 0
+    },
+    {
+      "check": "invalid_category_customer_type",
+      "severity": "ok",
+      "detail": "values outside ['Loyal', 'New', 'Returning']: []",
+      "count": 0
+    },
+    {
+      "check": "numeric_order_value",
+      "severity": "ok",
+      "detail": "non_numeric=0, negative=0",
+      "count": 0
+    },
+    {
+      "check": "numeric_days_as_customer",
+      "severity": "ok",
+      "detail": "non_numeric=0, negative=0",
+      "count": 0
+    }
+  ],
+  "summary": {
+    "checks": 13,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  "duplicates": {
+    "rows": 30000,
+    "unique_texts": 2154,
+    "row_repetition_ratio": 0.9282,
+    "unique_normalised_texts": 2154,
+    "normalised_repetition_ratio": 0.9282,
+    "normalised_duplicate_groups": 2136,
+    "rows_in_repeated_groups": 29982,
+    "largest_normalised_group_share": 0.0027,
+    "near_duplicates": {
+      "threshold": 0.9,
+      "clusters": 387,
+      "largest_cluster_texts": 12,
+      "singleton_clusters": 34
+    }
+  },
+  "label_conflicts": {
+    "sentiment": {
+      "grouping": "normalised",
+      "unique_texts": 2154,
+      "conflicting_texts": 0,
+      "conflicting_share": 0.0,
+      "exact_conflicting_texts": 0,
+      "example_text_fingerprints": [],
+      "note": "Fingerprints are SHA-256 prefixes of normalised text; raw text is not reported."
+    },
+    "complaint_type": {
+      "grouping": "normalised",
+      "unique_texts": 2154,
+      "conflicting_texts": 0,
+      "conflicting_share": 0.0,
+      "exact_conflicting_texts": 0,
+      "example_text_fingerprints": [],
+      "note": "Fingerprints are SHA-256 prefixes of normalised text; raw text is not reported."
+    },
+    "priority": {
+      "grouping": "normalised",
+      "unique_texts": 2154,
+      "conflicting_texts": 2093,
+      "conflicting_share": 0.9717,
+      "exact_conflicting_texts": 2093,
+      "example_text_fingerprints": [
+        "317950a5dac6",
+        "8322fa671537",
+        "30ac4561acc2",
+        "ae92062f2f0f",
+        "fbc9c715164e"
+      ],
+      "note": "Fingerprints are SHA-256 prefixes of normalised text; raw text is not reported."
+    }
+  },
+  "class_distribution": {
+    "sentiment": {
+      "Negative": 12571,
+      "Positive": 10916,
+      "Neutral": 6513
+    },
+    "complaint_type": {
+      "Product Quality": 5964,
+      "Delivery": 5401,
+      "Technical Issue": 4273,
+      "Customer Service": 4190,
+      "Returns & Refunds": 3078,
+      "Billing": 2939,
+      "Pricing": 2079,
+      "Packaging": 2076
+    },
+    "priority": {
+      "Low": 10200,
+      "Medium": 9900,
+      "High": 9900
+    }
+  },
+  "category_distribution": {
+    "channel": {
+      "Website": 8432,
+      "Mobile App": 7411,
+      "Email": 5420,
+      "Phone": 5121,
+      "In-Store": 3616
+    },
+    "customer_type": {
+      "Returning": 14248,
+      "New": 8340,
+      "Loyal": 7412
+    }
+  },
+  "numeric_summary": {
+    "order_value": {
+      "min": 8.0,
+      "median": 44.29,
+      "max": 836.63
+    },
+    "days_as_customer": {
+      "min": 1.0,
+      "median": 339.0,
+      "max": 2385.0
+    }
+  }
+}

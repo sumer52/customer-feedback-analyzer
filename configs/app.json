@@ -1,0 +1,12 @@
+{
+  "name": "Customer Intelligence Platform",
+  "version": "3.0.0",
+  "model_version": "v2-cluster-eval",
+  "statuses": ["new", "open", "in_progress", "resolved", "closed"],
+  "docs": {
+    "architecture": "docs/ARCHITECTURE.md",
+    "model_card": "docs/MODEL_CARD.md",
+    "dataset_card": "docs/DATASET_CARD.md",
+    "limitations": "docs/LIMITATIONS.md"
+  }
+}

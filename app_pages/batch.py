@@ -1,4 +1,4 @@
-"""Batch analysis of pasted lines or an uploaded CSV."""
+"""Bulk CSV: column mapping, row-level validation, bounded inference and export."""
 from __future__ import annotations
 
 import sys
@@ -13,88 +13,145 @@ if str(ROOT) not in sys.path:
 
 from src.inference import (  # noqa: E402
     MAX_BATCH_ROWS,
+    MAX_TEXT_CHARS,
     add_ticket,
     analyze_frame,
-    frame_from_csv,
-    frame_from_lines,
-    review_threshold,
+    map_columns,
+)
+from ui.theme import callout, page_header, section  # noqa: E402
+
+CONTEXT_FIELDS = ["channel", "customer_type", "order_value", "days_as_customer"]
+CHUNK = 250
+
+page_header(
+    "Bulk CSV",
+    "Map columns explicitly, see rejected rows before running, and export the scored batch.",
+    eyebrow="Workspace",
 )
 
-st.title("Batch analysis")
-st.caption(
-    f"Up to {MAX_BATCH_ROWS} records per run. Required column: **feedback_text**. Optional: "
-    "channel, customer_type, order_value, days_as_customer (missing values use training medians)."
-)
-
-mode = st.radio("Input", ["Paste lines", "Upload CSV"], horizontal=True)
-pasted = ""
-uploaded = None
-if mode == "Paste lines":
-    pasted = st.text_area(
-        "One feedback message per line",
-        height=180,
-        placeholder="My order arrived late and the package was damaged.\nGreat product, love it!",
+uploaded = st.file_uploader("CSV file", type=["csv"])
+if uploaded is None:
+    callout(
+        f"Required: a text column (feedback_text / feedback / text / message / comment). "
+        f"Optional: {', '.join(CONTEXT_FIELDS)}. Limit {MAX_BATCH_ROWS} rows per run, "
+        f"{MAX_TEXT_CHARS} characters per message."
     )
+    st.stop()
+
+try:
+    raw = pd.read_csv(uploaded)
+except Exception as exc:
+    st.error(f"Could not read the CSV: {exc}")
+    st.stop()
+
+if raw.empty:
+    st.warning("The uploaded file has no rows.")
+    st.stop()
+
+section("Column mapping")
+columns = list(map(str, raw.columns))
+options = ["—"] + columns
+mapping = {}
+left, right = st.columns(2)
+mapping["feedback_text"] = left.selectbox("Feedback text column (required)", options)
+for index, field in enumerate(CONTEXT_FIELDS):
+    target = right if index % 2 == 0 else left
+    mapping[field] = target.selectbox(field.replace("_", " ").title(), options, index=0)
+
+if mapping["feedback_text"] == "—":
+    st.warning("Select the column that contains the feedback text.")
+    st.stop()
+
+try:
+    frame = map_columns(raw, {key: value for key, value in mapping.items() if value != "—"})
+except ValueError as exc:
+    st.error(str(exc))
+    st.stop()
+
+if frame.empty:
+    st.warning("No non-empty feedback rows found after mapping.")
+    st.stop()
+
+if len(frame) > MAX_BATCH_ROWS:
+    st.warning(f"Only the first {MAX_BATCH_ROWS} rows will be scored.")
+    frame = frame.head(MAX_BATCH_ROWS).copy()
+
+section("Row validation")
+reasons: list[dict] = []
+for position, row in frame.iterrows():
+    text = str(row["feedback_text"])
+    if not text.strip():
+        reasons.append({"row": int(position) + 2, "issue": "empty feedback text"})
+    elif len(text) > MAX_TEXT_CHARS:
+        reasons.append({"row": int(position) + 2, "issue": f"text longer than {MAX_TEXT_CHARS} characters"})
+    if "order_value" in frame.columns:
+        value = pd.to_numeric(row.get("order_value"), errors="coerce")
+        if pd.isna(value) and row.get("order_value") not in (None, ""):
+            reasons.append({"row": int(position) + 2, "issue": "order_value is not numeric (using median)"})
+        elif pd.notna(value) and value < 0:
+            reasons.append({"row": int(position) + 2, "issue": "order_value is negative (using median)"})
+
+if reasons:
+    st.warning(f"{len(reasons)} row-level issue(s) detected. Flagged rows are scored with safe defaults.")
+    st.dataframe(pd.DataFrame(reasons), width="stretch", hide_index=True)
 else:
-    uploaded = st.file_uploader("CSV file", type=["csv"])
+    st.success(f"{len(frame)} rows passed validation.")
 
-if st.button("Analyze batch", type="primary", use_container_width=True):
-    frame = None
-    try:
-        if mode == "Paste lines":
-            frame = frame_from_lines(pasted)
-        elif uploaded is None:
-            st.warning("Upload a CSV file first.")
-        else:
-            frame = frame_from_csv(pd.read_csv(uploaded))
-    except Exception as exc:
-        st.error(str(exc))
+section("Preview")
+st.dataframe(frame.head(20), width="stretch", hide_index=True)
 
-    if frame is not None:
-        if frame.empty:
-            st.warning("No feedback messages found.")
-            st.session_state.pop("batch_results", None)
-        else:
-            if len(frame) > MAX_BATCH_ROWS:
-                st.warning(f"Only the first {MAX_BATCH_ROWS} records were analyzed.")
-                frame = frame.head(MAX_BATCH_ROWS)
-            with st.spinner(f"Analyzing {len(frame)} records..."):
-                st.session_state["batch_results"] = analyze_frame(frame)
+if not st.button(f"Score {len(frame)} rows", type="primary", width="stretch"):
+    st.stop()
 
-results = st.session_state.get("batch_results")
-if results is not None:
-    total = len(results)
-    flagged = int(results["needs_review"].sum())
-    threshold = review_threshold()
+progress = st.progress(0.0, text="Scoring...")
+chunks = []
+for start in range(0, len(frame), CHUNK):
+    chunk = frame.iloc[start:start + CHUNK]
+    chunks.append(analyze_frame(chunk))
+    progress.progress(min(1.0, (start + len(chunk)) / len(frame)), text=f"Scored {start + len(chunk)} of {len(frame)}")
+progress.empty()
+results = pd.concat(chunks, ignore_index=True)
+st.session_state["batch_results"] = results
 
-    st.divider()
-    st.subheader(f"Results — {total} record{'s' if total != 1 else ''}")
-    columns = st.columns(4)
-    columns[0].metric("Records analyzed", total)
-    columns[1].metric("Needs review", flagged, f"{flagged / total:.0%}")
-    columns[2].metric("Top priority", results["priority"].value_counts().idxmax())
-    columns[3].metric("Top complaint type", results["complaint_type"].value_counts().idxmax())
-    st.caption(
-        f"Records are flagged when priority confidence is below {threshold:.0%}. "
-        "Priority is a noisy target on this dataset — review flagged records before acting."
-    )
+section("Results")
+total = len(results)
+flagged = int(results["needs_review"].sum())
+columns = st.columns(4)
+columns[0].metric("Rows scored", total)
+columns[1].metric("Needs review", flagged, f"{flagged / total:.0%}" if total else None)
+columns[2].metric("Top priority", results["priority"].value_counts().idxmax())
+columns[3].metric("Top complaint", results["complaint_type"].value_counts().idxmax())
 
-    display = results.copy()
-    for column in ("sentiment_confidence", "complaint_type_confidence", "priority_confidence"):
-        display[column] = (display[column] * 100).round(0).astype(int).astype(str) + "%"
-    display["needs_review"] = display["needs_review"].map({True: "Yes", False: "No"})
-    st.dataframe(display, use_container_width=True, hide_index=True)
+filters = st.columns(3)
+priority_filter = filters[0].multiselect("Priority", sorted(results["priority"].unique()))
+complaint_filter = filters[1].multiselect("Complaint type", sorted(results["complaint_type"].unique()))
+only_review = filters[2].checkbox("Only flagged for review", value=False)
 
-    st.download_button(
-        "Download results as CSV",
-        results.to_csv(index=False).encode("utf-8"),
-        file_name="feedback_analysis.csv",
-        mime="text/csv",
-    )
+filtered = results
+if priority_filter:
+    filtered = filtered[filtered["priority"].isin(priority_filter)]
+if complaint_filter:
+    filtered = filtered[filtered["complaint_type"].isin(complaint_filter)]
+if only_review:
+    filtered = filtered[filtered["needs_review"]]
 
-    if st.button(f"Create tickets for {flagged} flagged record{'s' if flagged != 1 else ''}"):
+st.caption(f"Showing {len(filtered)} of {total} rows.")
+display = filtered.drop(columns=["sentiment_probabilities", "complaint_type_probabilities", "priority_probabilities"], errors="ignore")
+st.dataframe(display, width="stretch", hide_index=True)
+
+delimiter = st.session_state.get("export_delimiter", ",")
+st.download_button(
+    f"Download {len(filtered)} scored rows (CSV)",
+    filtered.to_csv(index=False, sep=delimiter).encode("utf-8"),
+    file_name="feedback_analysis.csv",
+    mime="text/csv",
+    width="stretch",
+)
+
+if flagged:
+    if st.button(f"Create tickets for {flagged} flagged row(s)", width="stretch"):
         created = 0
         for record in results[results["needs_review"]].to_dict("records"):
-            add_ticket(record)
+            add_ticket({**record, "feedback_text": str(record["feedback_text"])}, actor="streamlit-batch")
             created += 1
-        st.success(f"Created {created} ticket{'s' if created != 1 else ''}.")
+        st.success(f"Created {created} ticket(s) in the review queue.")

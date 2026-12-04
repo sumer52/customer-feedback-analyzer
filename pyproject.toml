@@ -1,0 +1,17 @@
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "models", "notebooks", "migrations/versions", "src/train_models.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+"src/evaluation/*" = ["E402"]
+# Original training script is preserved as shipped; only its style predates this config.
+"src/train_models.py" = ["E701", "E702"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

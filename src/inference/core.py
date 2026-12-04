@@ -1,10 +1,11 @@
 """Single inference implementation shared by the Streamlit app and the API.
 
-Keeping this logic in one place is what stops the UI and the service from drifting
-apart. Nothing here writes to `models/`.
+Nothing here writes to `models/`. Explanations are computed on demand from the
+linear models; review decisions come from `src.inference.policy`.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -16,6 +17,11 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from src.config import app_config
+from src.explainability.linear import explain_if_possible
+from src.inference.policy import load_policy, review_decision
+from src.recommendations.routing import route
+
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = Path(os.environ.get("FEEDBACK_MODEL_DIR", ROOT / "models"))
 REPORTS = ROOT / "reports"
@@ -26,18 +32,7 @@ NOT_PROVIDED = "Not provided"
 TEXT_ALIASES = ("feedback_text", "feedback", "text", "message", "comment")
 CONTEXT_COLUMNS = ["feedback_text", "channel", "customer_type", "order_value", "days_as_customer"]
 ANN_CHUNK = 256
-
-ROUTING = {
-    "Billing": "Billing Operations",
-    "Customer Service": "Customer Support",
-    "Delivery": "Logistics",
-    "Packaging": "Fulfilment",
-    "Pricing": "Commercial / Pricing",
-    "Product Quality": "Quality Assurance",
-    "Returns & Refunds": "Returns Desk",
-    "Technical Issue": "Engineering",
-}
-SLA_HOURS = {"High": 4, "Medium": 24, "Low": 72}
+MODEL_VERSION = str(app_config().get("model_version", "unknown"))
 
 LOGGER = logging.getLogger("feedback_analyzer")
 
@@ -48,26 +43,25 @@ class Artifacts:
     classes: dict
     defaults: dict
     review_threshold: float
+    model_version: str
+    policy: dict
 
 
 _LOCK = threading.Lock()
 _CACHE: Artifacts | None = None
+_HASHES: dict[str, str] = {}
 
 
-def _default_review_threshold() -> float:
-    """Use the coverage-derived v2 threshold when the evaluation report exists."""
-    override = os.environ.get("FEEDBACK_REVIEW_THRESHOLD")
-    if override:
-        return float(override)
-    report = REPORTS / "eval_v2.json"
-    if report.exists():
-        try:
-            value = json.loads(report.read_text(encoding="utf-8"))["review_threshold"]["threshold"]
-            if 0.0 < float(value) < 1.0:
-                return float(value)
-        except (KeyError, ValueError, TypeError):
-            pass
-    return 0.60
+def _sha256(path: Path) -> str:
+    key = str(path)
+    if key in _HASHES:
+        return _HASHES[key]
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    _HASHES[key] = digest.hexdigest()
+    return _HASHES[key]
 
 
 def load_artifacts() -> Artifacts:
@@ -100,11 +94,14 @@ def load_artifacts() -> Artifacts:
         defaults = json.loads(
             (MODELS / "priority_context_defaults.json").read_text(encoding="utf-8")
         )
+        policy = load_policy()
         _CACHE = Artifacts(
             models=models,
             classes=classes,
             defaults=defaults,
-            review_threshold=_default_review_threshold(),
+            review_threshold=policy.probability_threshold,
+            model_version=MODEL_VERSION,
+            policy=policy.as_dict(),
         )
         return _CACHE
 
@@ -120,6 +117,8 @@ def artifacts_info() -> dict:
         "models_loaded": sorted(artifacts.models),
         "classes": artifacts.classes,
         "review_threshold": artifacts.review_threshold,
+        "model_version": artifacts.model_version,
+        "review_policy": artifacts.policy,
         "model_dir": str(MODELS),
         "artifacts": {
             path.name: {"bytes": path.stat().st_size}
@@ -129,8 +128,61 @@ def artifacts_info() -> dict:
     }
 
 
+def model_registry() -> list[dict]:
+    """Available model artifacts with task, classes, size, hash and version."""
+    artifacts = load_artifacts()
+    specs = [
+        ("sentiment", "sentiment_pipeline.joblib", "sentiment", "shipped"),
+        ("complaint_type", "complaint_type_pipeline.joblib", "complaint_type", "shipped"),
+        ("priority_text", "priority_pipeline.joblib", "priority", "shipped (comparison)"),
+        ("priority_context", "priority_context_pipeline.joblib", "priority", "shipped (default)"),
+        ("priority_ann", "priority_ann.keras", "priority", "shipped (comparison)"),
+    ]
+    rows = []
+    for model_id, filename, task, role in specs:
+        path = MODELS / filename
+        if not path.exists():
+            continue
+        rows.append(
+            {
+                "id": model_id,
+                "task": task,
+                "role": role,
+                "file": str(path.relative_to(ROOT)).replace("\\", "/"),
+                "bytes": path.stat().st_size,
+                "sha256": _sha256(path)[:16],
+                "classes": artifacts.classes.get(model_id, []),
+                "version": artifacts.model_version,
+            }
+        )
+    candidates = MODELS / "candidates"
+    if candidates.exists():
+        for path in sorted(candidates.glob("*.joblib")):
+            rows.append(
+                {
+                    "id": f"candidate:{path.stem}",
+                    "task": path.stem.split("_")[0],
+                    "role": "candidate (not promoted)",
+                    "file": str(path.relative_to(ROOT)).replace("\\", "/"),
+                    "bytes": path.stat().st_size,
+                    "sha256": _sha256(path)[:16],
+                    "classes": [],
+                    "version": "candidate",
+                }
+            )
+    return rows
+
+
 def _top_confidence(proba) -> np.ndarray:
     return np.max(np.asarray(proba), axis=1)
+
+
+def _probability_records(proba, classes) -> list[dict]:
+    proba = np.asarray(proba, dtype=float)
+    return [
+        {str(label): round(float(value), 6) for label, value in zip(classes, row)}
+        for row in proba
+    ]
 
 
 def _ann_priority(texts) -> list[str]:
@@ -146,15 +198,12 @@ def _ann_priority(texts) -> list[str]:
 
 
 def suggest_routing(complaint_type: str, priority: str) -> dict:
-    """Deterministic routing/SLA suggestion, presented as a suggestion not a decision."""
-    return {
-        "team": ROUTING.get(str(complaint_type), "Customer Support"),
-        "sla_hours": SLA_HOURS.get(str(priority), 24),
-    }
+    """Deterministic rule-based routing suggestion (explicitly not a model output)."""
+    return route(complaint_type, priority)
 
 
 def analyze_frame(frame: pd.DataFrame) -> pd.DataFrame:
-    """Add predictions, confidences, review flag and routing to a feedback frame."""
+    """Add predictions, probabilities, uncertainty, review reasons and routing."""
     if "feedback_text" not in frame.columns:
         raise ValueError("frame must contain a feedback_text column")
     artifacts = load_artifacts()
@@ -162,35 +211,64 @@ def analyze_frame(frame: pd.DataFrame) -> pd.DataFrame:
     texts = prepared["feedback_text"].tolist()
     result = prepared.copy()
 
+    sentiment_proba = artifacts.models["sentiment"].predict_proba(texts)
     result["sentiment"] = artifacts.models["sentiment"].predict(texts)
-    result["sentiment_confidence"] = _top_confidence(
-        artifacts.models["sentiment"].predict_proba(texts)
+    result["sentiment_confidence"] = _top_confidence(sentiment_proba)
+    result["sentiment_probabilities"] = _probability_records(
+        sentiment_proba, artifacts.classes["sentiment"]
     )
+
+    complaint_proba = artifacts.models["complaint_type"].predict_proba(texts)
     result["complaint_type"] = artifacts.models["complaint_type"].predict(texts)
-    result["complaint_type_confidence"] = _top_confidence(
-        artifacts.models["complaint_type"].predict_proba(texts)
+    result["complaint_type_confidence"] = _top_confidence(complaint_proba)
+    result["complaint_type_probabilities"] = _probability_records(
+        complaint_proba, artifacts.classes["complaint_type"]
     )
+
+    priority_proba = artifacts.models["priority_context"].predict_proba(prepared)
     result["priority"] = artifacts.models["priority_context"].predict(prepared)
-    result["priority_confidence"] = _top_confidence(
-        artifacts.models["priority_context"].predict_proba(prepared)
+    result["priority_confidence"] = _top_confidence(priority_proba)
+    result["priority_probabilities"] = _probability_records(
+        priority_proba, artifacts.classes["priority_context"]
     )
     result["priority_text_only"] = artifacts.models["priority_text"].predict(texts)
     result["priority_ann"] = _ann_priority(texts)
-    result["needs_review"] = result["priority_confidence"] < artifacts.review_threshold
-    routing = [
-        suggest_routing(complaint, priority)
+
+    decisions = [
+        review_decision(
+            row,
+            artifacts.classes["priority_context"],
+            channel=channel,
+            customer_type=customer_type,
+        )
+        for row, channel, customer_type in zip(
+            priority_proba, prepared["channel"], prepared["customer_type"]
+        )
+    ]
+    result["needs_review"] = [item["needs_review"] for item in decisions]
+    result["review_reasons"] = [",".join(item["review_reasons"]) for item in decisions]
+    result["priority_margin"] = [item["priority_margin"] for item in decisions]
+    result["high_priority_probability"] = [item["high_priority_probability"] for item in decisions]
+    result["model_version"] = artifacts.model_version
+
+    routed = [
+        route(complaint, priority)
         for complaint, priority in zip(result["complaint_type"], result["priority"])
     ]
-    result["suggested_team"] = [item["team"] for item in routing]
-    result["suggested_sla_hours"] = [item["sla_hours"] for item in routing]
+    result["suggested_team"] = [item["team"] for item in routed]
+    result["suggested_sla_hours"] = [item["sla_hours"] for item in routed]
+
     LOGGER.info(
-        "analyzed batch rows=%d flagged=%d", len(result), int(result["needs_review"].sum())
+        "analyzed batch rows=%d flagged=%d model_version=%s",
+        len(result),
+        int(sum(bool(item) for item in result["needs_review"])),
+        artifacts.model_version,
     )
     return _coerce_result(result)
 
 
 def _coerce_result(result: pd.DataFrame) -> pd.DataFrame:
-    """Convert NumPy scalars to native Python types so the API can serialise them."""
+    """Convert NumPy scalars to native Python types; leave dict/list columns alone."""
     coerced = result.copy()
     for column in coerced.columns:
         series = coerced[column]
@@ -200,7 +278,9 @@ def _coerce_result(result: pd.DataFrame) -> pd.DataFrame:
             coerced[column] = series.astype(int)
         elif pd.api.types.is_float_dtype(series):
             coerced[column] = series.astype(float)
-        else:
+        elif pd.api.types.is_object_dtype(series):
+            if series.map(lambda value: isinstance(value, (dict, list))).any():
+                continue
             coerced[column] = series.astype(str)
     return coerced
 
@@ -288,36 +368,45 @@ def _text_column(raw: pd.DataFrame):
     return None
 
 
-def frame_from_csv(raw: pd.DataFrame) -> pd.DataFrame:
-    """Validate an uploaded CSV and map its columns onto the inference schema."""
-    text_column = _text_column(raw)
-    if text_column is None:
+def map_columns(raw: pd.DataFrame, mapping: dict | None = None) -> pd.DataFrame:
+    """Map an uploaded frame onto the inference schema, optionally with explicit columns."""
+    mapping = mapping or {}
+    text_column = mapping.get("feedback_text") or _text_column(raw)
+    if text_column is None or text_column not in raw.columns:
         raise ValueError(
             "The CSV needs a feedback text column named one of: "
             + ", ".join(TEXT_ALIASES)
             + ". Columns found: "
             + ", ".join(str(column) for column in raw.columns)
         )
-    columns = {str(column).strip().lower(): column for column in raw.columns}
+    lowered = {str(column).strip().lower(): column for column in raw.columns}
     frame = pd.DataFrame({"feedback_text": raw[text_column]})
     for column in ("channel", "customer_type", "order_value", "days_as_customer"):
-        if column in columns:
-            frame[column] = raw[columns[column]]
+        source = mapping.get(column)
+        if source and source in raw.columns:
+            frame[column] = raw[source]
+        elif column in raw.columns:
+            frame[column] = raw[column]
+        elif column in lowered:
+            frame[column] = raw[lowered[column]]
     frame["feedback_text"] = frame["feedback_text"].fillna("").astype(str).str.strip()
     return frame[frame["feedback_text"] != ""].reset_index(drop=True)
 
 
-def priority_explanation(
+def frame_from_csv(raw: pd.DataFrame, mapping: dict | None = None) -> pd.DataFrame:
+    """Backwards-compatible wrapper around `map_columns`."""
+    return map_columns(raw, mapping)
+
+
+def _prepared_row(
     text: str,
-    channel: str = NOT_PROVIDED,
-    customer_type: str = NOT_PROVIDED,
-    order_value: float | None = None,
-    days_as_customer: float | None = None,
-    top_k: int = 8,
-) -> dict:
-    """Top positive token/field contributions of the context model for its own prediction."""
+    channel: str,
+    customer_type: str,
+    order_value: float | None,
+    days_as_customer: float | None,
+) -> pd.DataFrame:
     artifacts = load_artifacts()
-    row = pd.DataFrame(
+    return pd.DataFrame(
         [
             {
                 "feedback_text": str(text),
@@ -332,24 +421,42 @@ def priority_explanation(
             }
         ]
     )
-    pipeline = artifacts.models["priority_context"]
-    features = pipeline.named_steps["features"]
-    classifier = pipeline.named_steps["classifier"]
-    matrix = features.transform(row)
-    scores = classifier.decision_function(matrix)
-    scores = np.atleast_2d(scores)[0]
-    predicted = int(np.argmax(scores))
-    contributions = np.asarray(matrix.toarray())[0] * classifier.coef_[predicted]
-    names = features.get_feature_names_out()
-    order = np.argsort(contributions)[::-1][:top_k]
-    return {
-        "predicted_label": str(classifier.classes_[predicted]),
-        "contributions": [
-            {
-                "feature": str(names[i]).split("__", 1)[-1],
-                "weight": float(contributions[i]),
-            }
-            for i in order
-            if contributions[i] > 0
-        ],
-    }
+
+
+def priority_explanation(
+    text: str,
+    channel: str = NOT_PROVIDED,
+    customer_type: str = NOT_PROVIDED,
+    order_value: float | None = None,
+    days_as_customer: float | None = None,
+    top_k: int = 8,
+) -> dict:
+    """Class-specific contributions of the context priority model."""
+    artifacts = load_artifacts()
+    row = _prepared_row(text, channel, customer_type, order_value, days_as_customer)
+    explanation = explain_if_possible(
+        artifacts.models["priority_context"], row, top_k=top_k, model_name="priority_context"
+    )
+    explanation["contributions"] = explanation["positive"]
+    return explanation
+
+
+def explain_target(
+    text: str,
+    target: str = "sentiment",
+    channel: str = NOT_PROVIDED,
+    customer_type: str = NOT_PROVIDED,
+    order_value: float | None = None,
+    days_as_customer: float | None = None,
+    top_k: int = 8,
+) -> dict:
+    """Explain a prediction for sentiment, complaint_type or priority."""
+    artifacts = load_artifacts()
+    if target == "priority":
+        return priority_explanation(
+            text, channel, customer_type, order_value, days_as_customer, top_k=top_k
+        )
+    model_name = "complaint_type" if target in {"complaint", "complaint_type"} else "sentiment"
+    return explain_if_possible(
+        artifacts.models[model_name], str(text), top_k=top_k, model_name=model_name
+    )

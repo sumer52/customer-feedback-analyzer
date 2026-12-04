@@ -65,7 +65,9 @@ def test_frame_from_csv_maps_aliases_and_drops_blank_rows():
 
 def test_routing_and_sla_are_deterministic():
     routing = suggest_routing("Billing", "High")
-    assert routing == {"team": "Billing Operations", "sla_hours": 4}
+    assert routing["team"] == "Billing Operations"
+    assert routing["sla_hours"] == 4
+    assert routing["basis"] == "rule"
 
 
 def test_priority_explanation_reports_predicted_label():

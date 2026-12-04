@@ -22,8 +22,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
-      - name: Lint (syntax errors and undefined names)
-        run: ruff check src api app.py app_pages tests --select E9,F63,F7,F82
+      - name: Lint
+        run: ruff check src api app.py app_pages ui tests
 
       - name: Tests
         run: python -m pytest
+
+      - name: Verify migrations apply to a fresh SQLite database
+        run: |
+          DATABASE_URL="sqlite:///ci_migrations.db" alembic upgrade head
+          python - <<'PY'
+          from pathlib import Path
+          import sqlite3
+          path = Path("ci_migrations.db")
+          assert path.exists()
+          tables = {row[0] for row in sqlite3.connect(path).execute(
+              "select name from sqlite_master where type='table'")}
+          assert {"tickets", "ticket_events", "reviews"} <= tables, tables
+          print("migrations ok:", sorted(tables))
+          PY

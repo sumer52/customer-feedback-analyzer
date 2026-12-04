@@ -1,5 +1,10 @@
 {
-  "generated_at": "2026-12-04T18:32:15+00:00",
+  "generated_at": "2026-12-04T19:36:39+00:00",
+  "dataset": {
+    "file": "data/customer_feedback.csv",
+    "sha256": "f65c8c128daffcef4324a9b0570e132b8eba704842ab6182b615847c1a5c692c",
+    "rows": 30000
+  },
   "split": {
     "threshold": 0.9,
     "seed": 42,
@@ -12,17 +17,40 @@
     "test_rows": 6022,
     "train_share": 0.7992666666666667
   },
-  "holdout": "v2 cluster-grouped test rows (clean: candidates never see these rows)",
-  "models": {
+  "holdout": "v2 cluster-grouped test rows (candidates never see these rows)",
+  "candidates": {
     "sentiment": {
       "word_logreg": {
         "accuracy": 1.0,
         "precision_macro": 1.0,
         "recall_macro": 1.0,
         "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2730
+          },
+          "Neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1379
+          },
+          "Positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1913
+          }
+        },
         "rows": 6022,
-        "fit_seconds": 2.6,
-        "latency_ms_per_record": 0.124,
+        "fit_seconds": 20.05,
+        "peak_memory_mb": 21.5,
+        "latency_ms_per_record": 0.186,
         "artifact_kb": 33.9,
         "artifact": "models/candidates/sentiment_word_logreg.joblib"
       },
@@ -31,11 +59,68 @@
         "precision_macro": 1.0,
         "recall_macro": 1.0,
         "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2730
+          },
+          "Neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1379
+          },
+          "Positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1913
+          }
+        },
         "rows": 6022,
-        "fit_seconds": 21.1,
-        "latency_ms_per_record": 0.661,
+        "fit_seconds": 93.33,
+        "peak_memory_mb": 230.8,
+        "latency_ms_per_record": 1.047,
         "artifact_kb": 91.1,
         "artifact": "models/candidates/sentiment_word_char_logreg.joblib"
+      },
+      "word_linearsvc": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2730
+          },
+          "Neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1379
+          },
+          "Positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1913
+          }
+        },
+        "rows": 6022,
+        "fit_seconds": 18.82,
+        "peak_memory_mb": 21.5,
+        "latency_ms_per_record": 0.17,
+        "artifact_kb": 33.8,
+        "artifact": "models/candidates/sentiment_word_linearsvc.joblib"
       }
     },
     "complaint_type": {
@@ -44,9 +129,62 @@
         "precision_macro": 1.0,
         "recall_macro": 1.0,
         "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Billing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 604
+          },
+          "Customer Service": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 832
+          },
+          "Delivery": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1394
+          },
+          "Packaging": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 318
+          },
+          "Pricing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 294
+          },
+          "Product Quality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1206
+          },
+          "Returns & Refunds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 585
+          },
+          "Technical Issue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 789
+          }
+        },
         "rows": 6022,
-        "fit_seconds": 4.0,
-        "latency_ms_per_record": 0.117,
+        "fit_seconds": 18.84,
+        "peak_memory_mb": 21.5,
+        "latency_ms_per_record": 0.139,
         "artifact_kb": 61.4,
         "artifact": "models/candidates/complaint_type_word_logreg.joblib"
       },
@@ -55,29 +193,258 @@
         "precision_macro": 1.0,
         "recall_macro": 1.0,
         "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Billing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 604
+          },
+          "Customer Service": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 832
+          },
+          "Delivery": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1394
+          },
+          "Packaging": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 318
+          },
+          "Pricing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 294
+          },
+          "Product Quality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1206
+          },
+          "Returns & Refunds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 585
+          },
+          "Technical Issue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 789
+          }
+        },
         "rows": 6022,
-        "fit_seconds": 20.9,
-        "latency_ms_per_record": 0.581,
+        "fit_seconds": 79.13,
+        "peak_memory_mb": 230.8,
+        "latency_ms_per_record": 0.627,
         "artifact_kb": 173.2,
         "artifact": "models/candidates/complaint_type_word_char_logreg.joblib"
+      },
+      "word_linearsvc": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "high_priority_recall": null,
+        "per_class": {
+          "Billing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 604
+          },
+          "Customer Service": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 832
+          },
+          "Delivery": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1394
+          },
+          "Packaging": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 318
+          },
+          "Pricing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 294
+          },
+          "Product Quality": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1206
+          },
+          "Returns & Refunds": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 585
+          },
+          "Technical Issue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 789
+          }
+        },
+        "rows": 6022,
+        "fit_seconds": 16.98,
+        "peak_memory_mb": 21.5,
+        "latency_ms_per_record": 0.112,
+        "artifact_kb": 61.6,
+        "artifact": "models/candidates/complaint_type_word_linearsvc.joblib"
       }
+    }
+  },
+  "priority_ablations": {
+    "priority_text_only": {
+      "accuracy": 0.4777482563932248,
+      "precision_macro": 0.46288201886669106,
+      "recall_macro": 0.4780528000930113,
+      "f1_macro": 0.4573356552703778,
+      "f1_weighted": 0.45694286014253616,
+      "high_priority_recall": 0.6719211822660098,
+      "per_class": {
+        "High": {
+          "precision": 0.49509981851179674,
+          "recall": 0.6719211822660098,
+          "f1": 0.5701149425287356,
+          "support": 2030
+        },
+        "Low": {
+          "precision": 0.49906716417910446,
+          "recall": 0.5431472081218274,
+          "f1": 0.5201750121536218,
+          "support": 1970
+        },
+        "Medium": {
+          "precision": 0.39447907390917186,
+          "recall": 0.21909000989119684,
+          "f1": 0.28171701112877584,
+          "support": 2022
+        }
+      },
+      "rows": 6022,
+      "features": "text",
+      "fit_seconds": 17.24,
+      "peak_memory_mb": 22742439,
+      "latency_ms_per_record": 0.165,
+      "artifact_kb": 33.8,
+      "artifact": "models/candidates/priority_text_only.joblib"
+    },
+    "priority_context_only": {
+      "accuracy": 0.3683161740285619,
+      "precision_macro": 0.36654522730756955,
+      "recall_macro": 0.36985738705155247,
+      "f1_macro": 0.33620136783167065,
+      "f1_weighted": 0.33546610360517365,
+      "high_priority_recall": 0.4482758620689655,
+      "per_class": {
+        "High": {
+          "precision": 0.390893470790378,
+          "recall": 0.4482758620689655,
+          "f1": 0.41762276273519966,
+          "support": 2030
+        },
+        "Low": {
+          "precision": 0.3539596024366784,
+          "recall": 0.5604060913705584,
+          "f1": 0.43387698958538023,
+          "support": 1970
+        },
+        "Medium": {
+          "precision": 0.35478260869565215,
+          "recall": 0.10089020771513353,
+          "f1": 0.15710435117443203,
+          "support": 2022
+        }
+      },
+      "rows": 6022,
+      "features": "context",
+      "fit_seconds": 1.25,
+      "peak_memory_mb": 6042539,
+      "latency_ms_per_record": 0.072,
+      "artifact_kb": 1.9,
+      "artifact": "models/candidates/priority_context_only.joblib"
+    },
+    "priority_combined": {
+      "accuracy": 0.4810694121554301,
+      "precision_macro": 0.4657523646840304,
+      "recall_macro": 0.48135837239936846,
+      "f1_macro": 0.4613883656417488,
+      "f1_weighted": 0.4609757562368384,
+      "high_priority_recall": 0.6753694581280788,
+      "per_class": {
+        "High": {
+          "precision": 0.49782135076252726,
+          "recall": 0.6753694581280788,
+          "f1": 0.5731605351170569,
+          "support": 2030
+        },
+        "Low": {
+          "precision": 0.5092548647365923,
+          "recall": 0.5446700507614213,
+          "f1": 0.5263674270296786,
+          "support": 1970
+        },
+        "Medium": {
+          "precision": 0.39018087855297157,
+          "recall": 0.22403560830860533,
+          "f1": 0.2846371347785108,
+          "support": 2022
+        }
+      },
+      "rows": 6022,
+      "features": "combined",
+      "fit_seconds": 23.47,
+      "peak_memory_mb": 41991483,
+      "latency_ms_per_record": 0.275,
+      "artifact_kb": 35.2,
+      "artifact": "models/candidates/priority_combined.joblib"
     }
   },
   "transformer_candidates": [
     {
-      "candidate": "sentence-transformers/all-MiniLM-L6-v2 + logistic head",
+      "candidate": "all-MiniLM-L6-v2 sentence embeddings + logistic head",
       "status": "not_attempted",
-      "reason": "torch is not installed and only ~3.1 GB of disk were free; installing the sentence-transformers dependency tree was judged too risky for this machine."
+      "torch_available": false,
+      "torch_version": null,
+      "free_disk_gb": 3.22,
+      "reason": "torch is not installed and free disk is below the size needed for the sentence-transformers dependency tree; installing it was judged unsafe on this machine."
     },
     {
       "candidate": "DistilBERT fine-tune",
       "status": "not_attempted",
-      "reason": "No CUDA device and no torch; CPU fine-tuning of DistilBERT on 24k rows was outside the compute budget. Revisit on a machine with torch installed."
+      "torch_available": false,
+      "free_disk_gb": 3.22,
+      "reason": "No torch and no CUDA device; CPU fine-tuning on 24k rows was outside the compute budget for this run."
     }
   ],
   "paraphrase_probe": {
     "rows": 16,
-    "note": "16 author-written sentences, illustrative only",
+    "note": "16 author-written sentences; illustrative only, not a benchmark",
     "models": {
       "shipped_sentiment": {
         "accuracy": 0.5,
@@ -245,19 +612,25 @@
       ]
     }
   },
-  "recommendation": {
+  "selection": {
     "sentiment": {
       "candidate": "word_logreg",
-      "macro_f1": 1.0,
+      "f1_macro": 1.0,
       "accuracy": 1.0,
-      "reason": "highest macro F1 on the cluster-grouped holdout"
+      "note": "Selected on the v2 holdout only; promotion also requires a probe/cost win."
     },
     "complaint_type": {
       "candidate": "word_logreg",
-      "macro_f1": 1.0,
+      "f1_macro": 1.0,
       "accuracy": 1.0,
-      "reason": "highest macro F1 on the cluster-grouped holdout"
+      "note": "Selected on the v2 holdout only; promotion also requires a probe/cost win."
+    },
+    "priority": {
+      "candidate": "priority_combined",
+      "f1_macro": 0.4613883656417488,
+      "high_priority_recall": 0.6753694581280788,
+      "note": "Best ablation only; shipped priority model stays until a documented win."
     }
   },
-  "runtime_seconds": 64.4
+  "runtime_seconds": 316.8
 }

@@ -1,9 +1,9 @@
 """Customer Intelligence Platform — Streamlit entry point.
 
-Run with:  streamlit run app.py
+    streamlit run app.py
 
-Pages live in `app_pages/` and all model calls go through `src.inference`, the same
-package the FastAPI service uses.
+Seven pages: Overview, Single feedback, Bulk CSV, Tickets, Analytics,
+Model performance, Settings. All model calls go through `src.inference`.
 """
 from __future__ import annotations
 
@@ -16,19 +16,42 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.config import app_config  # noqa: E402
+from ui.theme import apply_theme  # noqa: E402
+
+config = app_config()
 st.set_page_config(
-    page_title="Customer Intelligence Platform",
+    page_title=str(config.get("name", "Customer Intelligence Platform")),
     page_icon="📊",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
+apply_theme()
 
-pages = [
-    st.Page(str(ROOT / "app_pages" / "analyze.py"), title="Analyze", icon=":material/search:", default=True),
-    st.Page(str(ROOT / "app_pages" / "batch.py"), title="Batch", icon=":material/upload_file:"),
-    st.Page(str(ROOT / "app_pages" / "analytics.py"), title="Analytics", icon=":material/insights:"),
-    st.Page(str(ROOT / "app_pages" / "tickets.py"), title="Tickets", icon=":material/confirmation_number:"),
-    st.Page(str(ROOT / "app_pages" / "model_card.py"), title="Model card", icon=":material/description:"),
-]
+pages = {
+    "Workspace": [
+        st.Page(str(ROOT / "app_pages" / "overview.py"), title="Overview", icon=":material/dashboard:", default=True),
+        st.Page(str(ROOT / "app_pages" / "analyze.py"), title="Single feedback", icon=":material/search:"),
+        st.Page(str(ROOT / "app_pages" / "batch.py"), title="Bulk CSV", icon=":material/upload_file:"),
+    ],
+    "Operations": [
+        st.Page(str(ROOT / "app_pages" / "tickets.py"), title="Tickets", icon=":material/confirmation_number:"),
+    ],
+    "Insights": [
+        st.Page(str(ROOT / "app_pages" / "analytics.py"), title="Analytics", icon=":material/insights:"),
+        st.Page(str(ROOT / "app_pages" / "model_performance.py"), title="Model performance", icon=":material/monitoring:"),
+    ],
+    "Configure": [
+        st.Page(str(ROOT / "app_pages" / "settings.py"), title="Settings", icon=":material/settings:"),
+    ],
+}
 
-navigation = st.navigation(pages)
-navigation.run()
+with st.sidebar:
+    st.markdown(
+        f"**{config.get('name', 'Customer Intelligence Platform')}**  \n"
+        f"<span class='ff-muted'>v{config.get('version', '0.0.0')} · "
+        f"models {config.get('model_version', 'unknown')}</span>",
+        unsafe_allow_html=True,
+    )
+
+st.navigation(pages).run()
