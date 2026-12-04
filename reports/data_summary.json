@@ -1,0 +1,399 @@
+{
+  "source": "data/customer_feedback.csv",
+  "sha256": "f65c8c128daffcef4324a9b0570e132b8eba704842ab6182b615847c1a5c692c",
+  "rows": 30000,
+  "columns": [
+    "feedback_id",
+    "feedback_text",
+    "sentiment",
+    "complaint_type",
+    "priority",
+    "channel",
+    "customer_type",
+    "order_value",
+    "days_as_customer"
+  ],
+  "grain": "one feedback record per feedback_id",
+  "quality": {
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "unique_feedback_ids": 30000,
+    "unique_feedback_texts": 2154,
+    "text_repetition_ratio": 0.9282,
+    "order_value_min": 8.0,
+    "order_value_median": 44.29,
+    "order_value_max": 836.63,
+    "days_as_customer_min": 1,
+    "days_as_customer_median": 339.0,
+    "days_as_customer_max": 2385
+  },
+  "counts": {
+    "sentiment": {
+      "Negative": 12571,
+      "Neutral": 6513,
+      "Positive": 10916
+    },
+    "priority": {
+      "Low": 10200,
+      "Medium": 9900,
+      "High": 9900
+    },
+    "complaint_type": {
+      "Product Quality": 5964,
+      "Delivery": 5401,
+      "Technical Issue": 4273,
+      "Customer Service": 4190,
+      "Returns & Refunds": 3078,
+      "Billing": 2939,
+      "Pricing": 2079,
+      "Packaging": 2076
+    }
+  },
+  "inconsistent_unique_text_labels": {
+    "sentiment": 0,
+    "complaint_type": 0,
+    "priority": 2093
+  },
+  "complaint_by_sentiment": {
+    "Billing": {
+      "Negative": 1161,
+      "Neutral": 682,
+      "Positive": 1096
+    },
+    "Customer Service": {
+      "Negative": 1812,
+      "Neutral": 847,
+      "Positive": 1531
+    },
+    "Delivery": {
+      "Negative": 2117,
+      "Neutral": 1248,
+      "Positive": 2036
+    },
+    "Packaging": {
+      "Negative": 745,
+      "Neutral": 477,
+      "Positive": 854
+    },
+    "Pricing": {
+      "Negative": 719,
+      "Neutral": 456,
+      "Positive": 904
+    },
+    "Product Quality": {
+      "Negative": 2739,
+      "Neutral": 1223,
+      "Positive": 2002
+    },
+    "Returns & Refunds": {
+      "Negative": 1382,
+      "Neutral": 644,
+      "Positive": 1052
+    },
+    "Technical Issue": {
+      "Negative": 1896,
+      "Neutral": 936,
+      "Positive": 1441
+    }
+  },
+  "training": {
+    "method": "80/20 GroupShuffleSplit grouped by exact feedback_text",
+    "random_state": 42,
+    "train_rows": 24259,
+    "test_rows": 5741,
+    "train_unique_texts": 1723,
+    "test_unique_texts": 431,
+    "text_overlap": 0
+  },
+  "grid_search": {
+    "cv": "3-fold GroupKFold grouped by exact feedback_text",
+    "scoring": "macro F1",
+    "best_params": {
+      "classifier__C": 0.5,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "best_cv_f1_macro": 1.0,
+    "candidates": 6
+  },
+  "model_metrics": {
+    "sentiment": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "labels": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ],
+      "confusion_matrix": [
+        [
+          2544,
+          0,
+          0
+        ],
+        [
+          0,
+          1342,
+          0
+        ],
+        [
+          0,
+          0,
+          1855
+        ]
+      ]
+    },
+    "complaint_type": {
+      "accuracy": 1.0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "labels": [
+        "Billing",
+        "Customer Service",
+        "Delivery",
+        "Packaging",
+        "Pricing",
+        "Product Quality",
+        "Returns & Refunds",
+        "Technical Issue"
+      ],
+      "confusion_matrix": [
+        [
+          538,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          881,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          880,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          431,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          381,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1133,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          496,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1001
+        ]
+      ]
+    },
+    "priority": {
+      "accuracy": 0.48371363873889567,
+      "precision_macro": 0.46299513405016895,
+      "recall_macro": 0.47805162972703896,
+      "f1_macro": 0.4619608585207451,
+      "labels": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "confusion_matrix": [
+        [
+          1270,
+          406,
+          352
+        ],
+        [
+          423,
+          1099,
+          354
+        ],
+        [
+          725,
+          704,
+          408
+        ]
+      ]
+    },
+    "priority_context": {
+      "accuracy": 0.4892875805608779,
+      "precision_macro": 0.4686207285617828,
+      "recall_macro": 0.48345381802176596,
+      "f1_macro": 0.4672002757122779,
+      "labels": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "confusion_matrix": [
+        [
+          1293,
+          388,
+          347
+        ],
+        [
+          426,
+          1102,
+          348
+        ],
+        [
+          711,
+          712,
+          414
+        ]
+      ]
+    },
+    "priority_ann": {
+      "accuracy": 0.48597805260407595,
+      "precision_macro": 0.4585772136348727,
+      "recall_macro": 0.48010443086135557,
+      "f1_macro": 0.44279588653976615,
+      "labels": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "confusion_matrix": [
+        [
+          1242,
+          569,
+          217
+        ],
+        [
+          367,
+          1307,
+          202
+        ],
+        [
+          682,
+          914,
+          241
+        ]
+      ]
+    },
+    "priority_comparison": {
+      "macro_f1_by_model": {
+        "TF-IDF Logistic Regression": 0.4619608585207451,
+        "TF-IDF + customer/order context": 0.4672002757122779,
+        "Keras ANN (text only)": 0.44279588653976615
+      },
+      "winner_by_macro_f1": "TF-IDF + customer/order context",
+      "interpretation": "Scores are measured on a held-out set of feedback texts not seen during training; repeated exact text templates were grouped to reduce leakage."
+    }
+  },
+  "comparison_plan": [
+    {
+      "question": "How are sentiment labels distributed?",
+      "grain": "one record",
+      "population": "all 30,000 rows",
+      "unit": "feedback records",
+      "finding": "Negative is largest; all three sentiment labels are represented.",
+      "derivation": "Count records by sentiment and cross-foot to 30,000.",
+      "display": "chart",
+      "reason": "Three core output classes are required in the project EDA."
+    },
+    {
+      "question": "Which complaint categories occur most often?",
+      "grain": "one record",
+      "population": "all 30,000 rows",
+      "unit": "feedback records",
+      "finding": "Product Quality is the largest complaint category (5,964 records).",
+      "derivation": "Count records by complaint_type; chart shows the six largest classes plus an additive remainder of the remaining two; full eight-category counts remain in this evidence.",
+      "display": "chart",
+      "reason": "Core project target and category ranking."
+    },
+    {
+      "question": "How are priority classes distributed?",
+      "grain": "one record",
+      "population": "all 30,000 rows",
+      "unit": "feedback records",
+      "finding": "Low, Medium and High are close in volume.",
+      "derivation": "Count records by priority; cross-foot to 30,000.",
+      "display": "chart",
+      "reason": "Core project target and three-class output."
+    },
+    {
+      "question": "Does sentiment composition differ across complaint categories?",
+      "grain": "one record",
+      "population": "all 30,000 rows",
+      "unit": "feedback records by category and sentiment",
+      "finding": "Sentiment counts vary across categories; exact contingency values are included for audit.",
+      "derivation": "Cross-tab complaint_type \u00d7 sentiment; grouped bars aggregate the two smallest complaint categories only for chart readability.",
+      "display": "chart",
+      "reason": "Shows one useful relationship in addition to marginal distributions."
+    },
+    {
+      "question": "Which prediction task is most reliable on unseen exact feedback text?",
+      "grain": "feedback_text group",
+      "population": "5,741 held-out rows / 431 exact texts",
+      "unit": "macro-F1 and accuracy",
+      "finding": "Sentiment and complaint-type scores are perfect on this grouped holdout; priority is materially harder, and the Logistic Regression baseline exceeds the ANN in macro-F1.",
+      "derivation": "Metrics from one fixed 80/20 GroupShuffleSplit with exact feedback_text groups; evaluation report preserves all metrics and confusion matrices.",
+      "display": "prose/table",
+      "reason": "Model evaluation is better expressed as a comparison table than a chart."
+    }
+  ],
+  "independent_check": {
+    "method": "csv.DictReader single-pass counts vs pandas value_counts",
+    "passed": true,
+    "rows": 30000
+  }
+}

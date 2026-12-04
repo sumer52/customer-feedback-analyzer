@@ -1,0 +1,16 @@
+{
+  "channels": [
+    "Email",
+    "In-Store",
+    "Mobile App",
+    "Phone",
+    "Website"
+  ],
+  "customer_types": [
+    "Loyal",
+    "New",
+    "Returning"
+  ],
+  "order_value_median": 44.29,
+  "days_as_customer_median": 339.0
+}

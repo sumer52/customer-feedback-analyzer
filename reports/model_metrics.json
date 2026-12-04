@@ -1,0 +1,495 @@
+{
+  "split": {
+    "method": "80/20 GroupShuffleSplit grouped by exact feedback_text",
+    "random_state": 42,
+    "train_rows": 24259,
+    "test_rows": 5741,
+    "train_unique_texts": 1723,
+    "test_unique_texts": 431,
+    "text_overlap": 0
+  },
+  "sentiment": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "labels": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "classification_report": {
+      "Negative": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2544.0
+      },
+      "Neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1342.0
+      },
+      "Positive": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1855.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5741.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5741.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2544,
+        0,
+        0
+      ],
+      [
+        0,
+        1342,
+        0
+      ],
+      [
+        0,
+        0,
+        1855
+      ]
+    ],
+    "train_support": {
+      "Negative": 10027,
+      "Positive": 9061,
+      "Neutral": 5171
+    },
+    "test_support": {
+      "Negative": 2544,
+      "Positive": 1855,
+      "Neutral": 1342
+    }
+  },
+  "complaint_grid_search": {
+    "cv": "3-fold GroupKFold grouped by exact feedback_text",
+    "scoring": "macro F1",
+    "best_params": {
+      "classifier__C": 0.5,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "best_cv_f1_macro": 1.0,
+    "candidates": 6
+  },
+  "complaint_type": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "labels": [
+      "Billing",
+      "Customer Service",
+      "Delivery",
+      "Packaging",
+      "Pricing",
+      "Product Quality",
+      "Returns & Refunds",
+      "Technical Issue"
+    ],
+    "classification_report": {
+      "Billing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 538.0
+      },
+      "Customer Service": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 881.0
+      },
+      "Delivery": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 880.0
+      },
+      "Packaging": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 431.0
+      },
+      "Pricing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 381.0
+      },
+      "Product Quality": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1133.0
+      },
+      "Returns & Refunds": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 496.0
+      },
+      "Technical Issue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1001.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5741.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5741.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        538,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        881,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        880,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        431,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        381,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1133,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        496,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1001
+      ]
+    ],
+    "train_support": {
+      "Product Quality": 4831,
+      "Delivery": 4521,
+      "Customer Service": 3309,
+      "Technical Issue": 3272,
+      "Returns & Refunds": 2582,
+      "Billing": 2401,
+      "Pricing": 1698,
+      "Packaging": 1645
+    },
+    "test_support": {
+      "Product Quality": 1133,
+      "Technical Issue": 1001,
+      "Customer Service": 881,
+      "Delivery": 880,
+      "Billing": 538,
+      "Returns & Refunds": 496,
+      "Packaging": 431,
+      "Pricing": 381
+    }
+  },
+  "priority": {
+    "accuracy": 0.48371363873889567,
+    "precision_macro": 0.46299513405016895,
+    "recall_macro": 0.47805162972703896,
+    "f1_macro": 0.4619608585207451,
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "classification_report": {
+      "High": {
+        "precision": 0.5252274607113316,
+        "recall": 0.626232741617357,
+        "f1-score": 0.5713000449842555,
+        "support": 2028.0
+      },
+      "Low": {
+        "precision": 0.49751018560434584,
+        "recall": 0.585820895522388,
+        "f1-score": 0.5380660954712362,
+        "support": 1876.0
+      },
+      "Medium": {
+        "precision": 0.36624775583482944,
+        "recall": 0.2221012520413718,
+        "f1-score": 0.27651643510674345,
+        "support": 1837.0
+      },
+      "accuracy": 0.48371363873889567,
+      "macro avg": {
+        "precision": 0.46299513405016895,
+        "recall": 0.47805162972703896,
+        "f1-score": 0.4619608585207451,
+        "support": 5741.0
+      },
+      "weighted avg": {
+        "precision": 0.4653000393633366,
+        "recall": 0.48371363873889567,
+        "f1-score": 0.46611551604654183,
+        "support": 5741.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1270,
+        406,
+        352
+      ],
+      [
+        423,
+        1099,
+        354
+      ],
+      [
+        725,
+        704,
+        408
+      ]
+    ],
+    "train_support": {
+      "Low": 8324,
+      "Medium": 8063,
+      "High": 7872
+    },
+    "test_support": {
+      "High": 2028,
+      "Low": 1876,
+      "Medium": 1837
+    }
+  },
+  "priority_context": {
+    "accuracy": 0.4892875805608779,
+    "precision_macro": 0.4686207285617828,
+    "recall_macro": 0.48345381802176596,
+    "f1_macro": 0.4672002757122779,
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "classification_report": {
+      "High": {
+        "precision": 0.5320987654320988,
+        "recall": 0.6375739644970414,
+        "f1-score": 0.5800807537012113,
+        "support": 2028.0
+      },
+      "Low": {
+        "precision": 0.5004541326067211,
+        "recall": 0.5874200426439232,
+        "f1-score": 0.5404610102991663,
+        "support": 1876.0
+      },
+      "Medium": {
+        "precision": 0.37330928764652843,
+        "recall": 0.22536744692433316,
+        "f1-score": 0.28105906313645623,
+        "support": 1837.0
+      },
+      "accuracy": 0.4892875805608779,
+      "macro avg": {
+        "precision": 0.4686207285617828,
+        "recall": 0.48345381802176596,
+        "f1-score": 0.4672002757122779,
+        "support": 5741.0
+      },
+      "weighted avg": {
+        "precision": 0.4709488609080609,
+        "recall": 0.4892875805608779,
+        "f1-score": 0.4714534267216447,
+        "support": 5741.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1293,
+        388,
+        347
+      ],
+      [
+        426,
+        1102,
+        348
+      ],
+      [
+        711,
+        712,
+        414
+      ]
+    ],
+    "features": [
+      "feedback_text (TF-IDF)",
+      "channel (one-hot)",
+      "customer_type (one-hot)",
+      "order_value (standardized)",
+      "days_as_customer (standardized)"
+    ]
+  },
+  "priority_ann": {
+    "accuracy": 0.48597805260407595,
+    "precision_macro": 0.4585772136348727,
+    "recall_macro": 0.48010443086135557,
+    "f1_macro": 0.44279588653976615,
+    "labels": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "classification_report": {
+      "High": {
+        "precision": 0.5421213443910956,
+        "recall": 0.6124260355029586,
+        "f1-score": 0.5751331326695994,
+        "support": 2028.0
+      },
+      "Low": {
+        "precision": 0.4684587813620072,
+        "recall": 0.6966950959488273,
+        "f1-score": 0.5602228889841406,
+        "support": 1876.0
+      },
+      "Medium": {
+        "precision": 0.36515151515151517,
+        "recall": 0.13119216113228088,
+        "f1-score": 0.19303163796555867,
+        "support": 1837.0
+      },
+      "accuracy": 0.48597805260407595,
+      "macro avg": {
+        "precision": 0.4585772136348727,
+        "recall": 0.48010443086135557,
+        "f1-score": 0.44279588653976615,
+        "support": 5741.0
+      },
+      "weighted avg": {
+        "precision": 0.4614238100668178,
+        "recall": 0.48597805260407595,
+        "f1-score": 0.44799638594860247,
+        "support": 5741.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1242,
+        569,
+        217
+      ],
+      [
+        367,
+        1307,
+        202
+      ],
+      [
+        682,
+        914,
+        241
+      ]
+    ],
+    "epochs_run": 5,
+    "best_validation_loss": 1.026842474937439,
+    "architecture": [
+      "TextVectorization",
+      "Embedding(32)",
+      "GlobalAveragePooling1D",
+      "Dense(64, relu)",
+      "Dropout(0.25)",
+      "Dense(softmax)"
+    ]
+  },
+  "priority_comparison": {
+    "macro_f1_by_model": {
+      "TF-IDF Logistic Regression": 0.4619608585207451,
+      "TF-IDF + customer/order context": 0.4672002757122779,
+      "Keras ANN (text only)": 0.44279588653976615
+    },
+    "winner_by_macro_f1": "TF-IDF + customer/order context",
+    "interpretation": "Scores are measured on a held-out set of feedback texts not seen during training; repeated exact text templates were grouped to reduce leakage."
+  }
+}
