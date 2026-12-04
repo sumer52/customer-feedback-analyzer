@@ -19,7 +19,22 @@ CSS = """
   --warning: #FBBF24;
   --success: #34D399;
 }
-html, body, [class*="st-"] { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+html, body, .stApp, [data-testid="stSidebar"], [data-testid="stAppViewContainer"] {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+/* Streamlit draws icons as Material Symbols ligatures. A broad `[class*="st-"]`
+   font rule also matched those spans, so the browser showed the raw ligature names
+   ("dashboard", "upload_file", "arrow_down") instead of glyphs. Keep them out. */
+[data-testid="stIconMaterial"],
+[data-testid="stExpanderToggleIcon"],
+span.material-symbols-rounded,
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded", "Material Symbols Outlined" !important;
+  font-feature-settings: "liga" !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
 .block-container { padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1180px; }
 h1, h2, h3 { letter-spacing: -0.02em; }
 h1 { font-weight: 650; }
