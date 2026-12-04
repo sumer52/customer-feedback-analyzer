@@ -46,6 +46,11 @@ def get_engine(url: str | None = None, db_path: Path | None = None) -> Engine:
     if resolved in _ENGINES:
         return _ENGINES[resolved]
     kwargs: dict = {"future": True}
+    if not resolved.startswith("sqlite"):
+        # Hosted PostgreSQL (Neon/Supabase/Render) drops idle connections and suspends
+        # compute after a few idle minutes, so verify a pooled connection before use.
+        kwargs["pool_pre_ping"] = True
+        kwargs["pool_recycle"] = 300
     if resolved.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
         if ":memory:" in resolved:

@@ -7,7 +7,7 @@ Create Date: 2026-12-05
 from __future__ import annotations
 
 import sqlalchemy as sa
-from alembic import op
+from alembic import context, op
 
 revision = "0002_ticket_columns"
 down_revision = "0001_initial"
@@ -26,6 +26,11 @@ COLUMNS = [
 
 
 def upgrade() -> None:
+    if context.is_offline_mode():
+        # No connection to introspect in --sql mode. Fresh databases already get these
+        # columns from 0001_initial; legacy tables are upgraded by ensure_schema() at
+        # runtime, so emitting unconditional ALTERs here would only break fresh ones.
+        return
     inspector = sa.inspect(op.get_bind())
     existing = {column["name"] for column in inspector.get_columns("tickets")}
     for name, column_type in COLUMNS:
