@@ -152,6 +152,12 @@ Returns labels, full probability distributions, `priority_margin`, `high_priorit
 `needs_review`, `review_reasons`, `suggested_team`/`suggested_sla_hours` (rule-based), and the model
 version. Set `API_KEY` to require `X-API-Key` on data routes.
 
+## Free deployment
+
+The dashboard deploys to Streamlit Community Cloud and the API to a Render free web service. Exact steps,
+secrets, environment variables and the free-tier limits are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md);
+`render.yaml` is a ready blueprint. Nothing is deployed by this repository.
+
 ## Project layout
 
 ```

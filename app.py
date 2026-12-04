@@ -7,6 +7,7 @@ Model performance, Settings. All model calls go through `src.inference`.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -15,6 +16,25 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+# Community Cloud exposes secrets through st.secrets, not the process environment.
+# Promote the ones this app reads so src/ keeps a single configuration source.
+for _key in (
+    "DATABASE_URL",
+    "API_KEY",
+    "FEEDBACK_REVIEW_THRESHOLD",
+    "FEEDBACK_MODEL_DIR",
+    "FEEDBACK_CONFIG_DIR",
+    "FEEDBACK_ENABLE_ANN",
+):
+    if os.environ.get(_key):
+        continue
+    try:
+        _secret = st.secrets.get(_key)
+    except Exception:  # no secrets.toml locally
+        _secret = None
+    if _secret:
+        os.environ[_key] = str(_secret)
 
 from src.config import app_config  # noqa: E402
 from ui.theme import apply_theme  # noqa: E402

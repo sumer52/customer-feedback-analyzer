@@ -1,0 +1,24 @@
+# Render blueprint for the FastAPI service (free plan).
+# Dashboard is hosted separately on Streamlit Community Cloud.
+services:
+  - type: web
+    name: customer-intelligence-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # 512 MB free instance: keep TensorFlow (and the Keras ANN) unloaded.
+      - key: FEEDBACK_ENABLE_ANN
+        value: "0"
+      - key: LOG_LEVEL
+        value: INFO
+      # Set these in the Render dashboard; they are never committed.
+      - key: API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

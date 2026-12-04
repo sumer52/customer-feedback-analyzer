@@ -33,6 +33,13 @@ TEXT_ALIASES = ("feedback_text", "feedback", "text", "message", "comment")
 CONTEXT_COLUMNS = ["feedback_text", "channel", "customer_type", "order_value", "days_as_customer"]
 ANN_CHUNK = 256
 MODEL_VERSION = str(app_config().get("model_version", "unknown"))
+# TensorFlow adds roughly 70-230 MB RSS in practice (measured here: 198 MB -> 267 MB
+# on load, 430 MB after sustained traffic). Set FEEDBACK_ENABLE_ANN=0 on small instances
+# (e.g. a free 512 MB container): everything else keeps working, the Keras ANN is
+# simply absent from the registry and from prediction output.
+ANN_ENABLED = os.environ.get("FEEDBACK_ENABLE_ANN", "1").strip().lower() not in {
+    "0", "false", "no", "off"
+}
 
 LOGGER = logging.getLogger("feedback_analyzer")
 
@@ -72,25 +79,26 @@ def load_artifacts() -> Artifacts:
     with _LOCK:
         if _CACHE is not None:
             return _CACHE
-        import tensorflow as tf  # slow import, so it stays inside the loader
-
         models = {
             "sentiment": joblib.load(MODELS / "sentiment_pipeline.joblib"),
             "complaint_type": joblib.load(MODELS / "complaint_type_pipeline.joblib"),
             "priority_text": joblib.load(MODELS / "priority_pipeline.joblib"),
             "priority_context": joblib.load(MODELS / "priority_context_pipeline.joblib"),
-            "priority_ann": tf.keras.models.load_model(
-                MODELS / "priority_ann.keras", compile=False
-            ),
         }
         classes = {
             name: [str(label) for label in model.classes_]
             for name, model in models.items()
             if hasattr(model, "classes_")
         }
-        classes["priority_ann"] = json.loads(
-            (MODELS / "priority_ann_classes.json").read_text(encoding="utf-8")
-        )
+        if ANN_ENABLED:
+            import tensorflow as tf  # slow, memory-heavy import; only when asked for
+
+            models["priority_ann"] = tf.keras.models.load_model(
+                MODELS / "priority_ann.keras", compile=False
+            )
+            classes["priority_ann"] = json.loads(
+                (MODELS / "priority_ann_classes.json").read_text(encoding="utf-8")
+            )
         defaults = json.loads(
             (MODELS / "priority_context_defaults.json").read_text(encoding="utf-8")
         )
@@ -141,7 +149,7 @@ def model_registry() -> list[dict]:
     rows = []
     for model_id, filename, task, role in specs:
         path = MODELS / filename
-        if not path.exists():
+        if model_id not in artifacts.models or not path.exists():
             continue
         rows.append(
             {
@@ -186,6 +194,8 @@ def _probability_records(proba, classes) -> list[dict]:
 
 
 def _ann_priority(texts) -> list[str]:
+    if not ANN_ENABLED:
+        raise RuntimeError("FEEDBACK_ENABLE_ANN is off, so the Keras ANN is not loaded")
     artifacts = load_artifacts()
     labels: list[str] = []
     for start in range(0, len(texts), ANN_CHUNK):
@@ -232,7 +242,8 @@ def analyze_frame(frame: pd.DataFrame) -> pd.DataFrame:
         priority_proba, artifacts.classes["priority_context"]
     )
     result["priority_text_only"] = artifacts.models["priority_text"].predict(texts)
-    result["priority_ann"] = _ann_priority(texts)
+    if ANN_ENABLED:
+        result["priority_ann"] = _ann_priority(texts)
 
     decisions = [
         review_decision(

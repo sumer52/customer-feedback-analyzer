@@ -70,6 +70,23 @@ def test_routing_and_sla_are_deterministic():
     assert routing["basis"] == "rule"
 
 
+def test_ann_can_be_disabled_for_small_instances(monkeypatch):
+    """FEEDBACK_ENABLE_ANN=0 must drop the Keras model without breaking predictions."""
+    import src.inference.core as core
+
+    monkeypatch.setattr(core, "ANN_ENABLED", False)
+    monkeypatch.setattr(core, "_CACHE", None)
+
+    artifacts = core.load_artifacts()
+    assert "priority_ann" not in artifacts.models
+    assert all(row["id"] != "priority_ann" for row in core.model_registry())
+
+    prediction = core.analyze_text("The box arrived crushed and nobody replied.")
+    assert prediction["sentiment"] in {"Negative", "Neutral", "Positive"}
+    assert prediction["priority"] in {"Low", "Medium", "High"}
+    assert "priority_ann" not in prediction
+
+
 def test_priority_explanation_reports_predicted_label():
     explanation = priority_explanation("I was charged twice and support never replied.")
     assert explanation["predicted_label"] in {"Low", "Medium", "High"}
