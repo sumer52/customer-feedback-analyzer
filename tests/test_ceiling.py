@@ -28,8 +28,8 @@ def test_oracle_ceiling_is_hand_checked():
 def test_oracle_respects_row_mask():
     texts = ["t1", "t1", "t2"]
     labels = ["Low", "Low", "High"]
-    ceiling = oracle_ceiling(texts, labels, mask=[False, False, True])
-    assert ceiling["support"] == 1
+    ceiling = oracle_ceiling(texts, labels, mask=[True, False, True])
+    assert ceiling["support"] == 2
     assert ceiling["accuracy"] == pytest.approx(1.0)
 
 
