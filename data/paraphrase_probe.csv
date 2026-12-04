@@ -1,0 +1,17 @@
+feedback_text,sentiment,complaint_type
+"Great product, love it!",Positive,Product Quality
+"The item is completely broken.",Negative,Product Quality
+"Arrived three days late and the box was crushed.",Negative,Delivery
+"My invoice shows a charge I never authorised.",Negative,Billing
+"Package came on time and in perfect condition.",Positive,Delivery
+"Support never answered my emails.",Negative,Customer Service
+"It works fine, nothing special.",Neutral,Product Quality
+"The price is way too high for what you get.",Negative,Pricing
+"Refund was processed quickly, thank you.",Positive,Returns & Refunds
+"The app crashes every time I try to log in.",Negative,Technical Issue
+"Delivery was okay, a day later than promised.",Neutral,Delivery
+"The packaging was beautiful and recyclable.",Positive,Packaging
+"I was charged twice for the same order.",Negative,Billing
+"The device stopped charging after a week.",Negative,Technical Issue
+"Reasonable value for the money.",Positive,Pricing
+"The return label never arrived.",Negative,Returns & Refunds

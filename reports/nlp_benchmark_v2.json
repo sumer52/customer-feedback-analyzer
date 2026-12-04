@@ -1,0 +1,263 @@
+{
+  "generated_at": "2026-12-04T18:32:15+00:00",
+  "split": {
+    "threshold": 0.9,
+    "seed": 42,
+    "test_size_target": 0.2,
+    "unique_texts": 2154,
+    "clusters": 390,
+    "largest_cluster_texts": 12,
+    "singleton_clusters": 33,
+    "train_rows": 23978,
+    "test_rows": 6022,
+    "train_share": 0.7992666666666667
+  },
+  "holdout": "v2 cluster-grouped test rows (clean: candidates never see these rows)",
+  "models": {
+    "sentiment": {
+      "word_logreg": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "rows": 6022,
+        "fit_seconds": 2.6,
+        "latency_ms_per_record": 0.124,
+        "artifact_kb": 33.9,
+        "artifact": "models/candidates/sentiment_word_logreg.joblib"
+      },
+      "word_char_logreg": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "rows": 6022,
+        "fit_seconds": 21.1,
+        "latency_ms_per_record": 0.661,
+        "artifact_kb": 91.1,
+        "artifact": "models/candidates/sentiment_word_char_logreg.joblib"
+      }
+    },
+    "complaint_type": {
+      "word_logreg": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "rows": 6022,
+        "fit_seconds": 4.0,
+        "latency_ms_per_record": 0.117,
+        "artifact_kb": 61.4,
+        "artifact": "models/candidates/complaint_type_word_logreg.joblib"
+      },
+      "word_char_logreg": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0,
+        "rows": 6022,
+        "fit_seconds": 20.9,
+        "latency_ms_per_record": 0.581,
+        "artifact_kb": 173.2,
+        "artifact": "models/candidates/complaint_type_word_char_logreg.joblib"
+      }
+    }
+  },
+  "transformer_candidates": [
+    {
+      "candidate": "sentence-transformers/all-MiniLM-L6-v2 + logistic head",
+      "status": "not_attempted",
+      "reason": "torch is not installed and only ~3.1 GB of disk were free; installing the sentence-transformers dependency tree was judged too risky for this machine."
+    },
+    {
+      "candidate": "DistilBERT fine-tune",
+      "status": "not_attempted",
+      "reason": "No CUDA device and no torch; CPU fine-tuning of DistilBERT on 24k rows was outside the compute budget. Revisit on a machine with torch installed."
+    }
+  ],
+  "paraphrase_probe": {
+    "rows": 16,
+    "note": "16 author-written sentences, illustrative only",
+    "models": {
+      "shipped_sentiment": {
+        "accuracy": 0.5,
+        "predictions": [
+          "Negative",
+          "Positive",
+          "Negative",
+          "Neutral",
+          "Positive",
+          "Neutral",
+          "Positive",
+          "Negative",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Negative",
+          "Negative",
+          "Positive",
+          "Neutral"
+        ]
+      },
+      "shipped_complaint_type": {
+        "accuracy": 0.75,
+        "predictions": [
+          "Product Quality",
+          "Product Quality",
+          "Packaging",
+          "Billing",
+          "Delivery",
+          "Customer Service",
+          "Product Quality",
+          "Pricing",
+          "Returns & Refunds",
+          "Delivery",
+          "Delivery",
+          "Packaging",
+          "Delivery",
+          "Product Quality",
+          "Pricing",
+          "Returns & Refunds"
+        ]
+      },
+      "sentiment_word_logreg": {
+        "accuracy": 0.5,
+        "predictions": [
+          "Negative",
+          "Positive",
+          "Negative",
+          "Neutral",
+          "Positive",
+          "Neutral",
+          "Positive",
+          "Negative",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Negative",
+          "Negative",
+          "Positive",
+          "Neutral"
+        ]
+      },
+      "sentiment_word_char_logreg": {
+        "accuracy": 0.4375,
+        "predictions": [
+          "Neutral",
+          "Positive",
+          "Negative",
+          "Neutral",
+          "Positive",
+          "Neutral",
+          "Positive",
+          "Negative",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Positive",
+          "Neutral",
+          "Negative",
+          "Positive",
+          "Positive"
+        ]
+      },
+      "complaint_type_word_logreg": {
+        "accuracy": 0.875,
+        "predictions": [
+          "Product Quality",
+          "Product Quality",
+          "Packaging",
+          "Billing",
+          "Delivery",
+          "Customer Service",
+          "Product Quality",
+          "Pricing",
+          "Returns & Refunds",
+          "Delivery",
+          "Delivery",
+          "Packaging",
+          "Billing",
+          "Technical Issue",
+          "Pricing",
+          "Returns & Refunds"
+        ]
+      },
+      "complaint_type_word_char_logreg": {
+        "accuracy": 0.875,
+        "predictions": [
+          "Product Quality",
+          "Product Quality",
+          "Packaging",
+          "Billing",
+          "Delivery",
+          "Customer Service",
+          "Product Quality",
+          "Pricing",
+          "Returns & Refunds",
+          "Delivery",
+          "Delivery",
+          "Packaging",
+          "Billing",
+          "Technical Issue",
+          "Pricing",
+          "Returns & Refunds"
+        ]
+      }
+    },
+    "expected": {
+      "sentiment": [
+        "Positive",
+        "Negative",
+        "Negative",
+        "Negative",
+        "Positive",
+        "Negative",
+        "Neutral",
+        "Negative",
+        "Positive",
+        "Negative",
+        "Neutral",
+        "Positive",
+        "Negative",
+        "Negative",
+        "Positive",
+        "Negative"
+      ],
+      "complaint_type": [
+        "Product Quality",
+        "Product Quality",
+        "Delivery",
+        "Billing",
+        "Delivery",
+        "Customer Service",
+        "Product Quality",
+        "Pricing",
+        "Returns & Refunds",
+        "Technical Issue",
+        "Delivery",
+        "Packaging",
+        "Billing",
+        "Technical Issue",
+        "Pricing",
+        "Returns & Refunds"
+      ]
+    }
+  },
+  "recommendation": {
+    "sentiment": {
+      "candidate": "word_logreg",
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "reason": "highest macro F1 on the cluster-grouped holdout"
+    },
+    "complaint_type": {
+      "candidate": "word_logreg",
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "reason": "highest macro F1 on the cluster-grouped holdout"
+    }
+  },
+  "runtime_seconds": 64.4
+}
