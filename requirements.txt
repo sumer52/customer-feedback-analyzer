@@ -11,7 +11,11 @@ tensorflow==2.22.0
 # Pinned: Community Cloud reinstalls on reboot; an unpinned Streamlit can change the UI.
 streamlit==1.68.0
 # API service (deployed separately from the dashboard).
-fastapi>=0.115,<1
+# Pinned: CI installed a newer fastapi whose telemetry module called get_logger() with an
+# incompatible signature, which broke every TestClient route. These two versions pass the
+# full suite locally (Python 3.13) and on the 3.12 runner.
+fastapi==0.165.1
+starlette==1.10.0
 uvicorn>=0.30,<1
 # Persistence: SQLite by default, PostgreSQL through DATABASE_URL.
 sqlalchemy>=2.0,<3

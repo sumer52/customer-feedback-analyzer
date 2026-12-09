@@ -43,6 +43,24 @@ ANN_ENABLED = os.environ.get("FEEDBACK_ENABLE_ANN", "1").strip().lower() not in 
 
 LOGGER = logging.getLogger("feedback_analyzer")
 
+# Explicit outcome of a single analysis. `INVALID_INPUT` is raised as a ValueError,
+# `MODEL_UNAVAILABLE` as ModelUnavailable, so callers can map them to UI states.
+PREDICTED = "PREDICTED"
+REVIEW_REQUIRED = "REVIEW_REQUIRED"
+MODEL_UNAVAILABLE = "MODEL_UNAVAILABLE"
+INVALID_INPUT = "INVALID_INPUT"
+
+
+class ModelUnavailable(RuntimeError):
+    """Model artifacts are missing, unreadable or incompatible with this code."""
+
+    status = MODEL_UNAVAILABLE
+
+
+def analyzable_text(text: str | None) -> bool:
+    """True when the text holds at least one letter or digit."""
+    return any(character.isalnum() for character in str(text or ""))
+
 
 @dataclass(frozen=True)
 class Artifacts:
@@ -79,39 +97,54 @@ def load_artifacts() -> Artifacts:
     with _LOCK:
         if _CACHE is not None:
             return _CACHE
-        models = {
-            "sentiment": joblib.load(MODELS / "sentiment_pipeline.joblib"),
-            "complaint_type": joblib.load(MODELS / "complaint_type_pipeline.joblib"),
-            "priority_text": joblib.load(MODELS / "priority_pipeline.joblib"),
-            "priority_context": joblib.load(MODELS / "priority_context_pipeline.joblib"),
-        }
-        classes = {
-            name: [str(label) for label in model.classes_]
-            for name, model in models.items()
-            if hasattr(model, "classes_")
-        }
-        if ANN_ENABLED:
-            import tensorflow as tf  # slow, memory-heavy import; only when asked for
+        try:
+            return _load_uncached()
+        except ModelUnavailable:
+            raise
+        except Exception as exc:  # missing, corrupted or incompatible artifacts
+            LOGGER.error("artifact load failed: %s: %s", type(exc).__name__, exc)
+            raise ModelUnavailable(
+                f"Model artifacts in {MODELS} are missing or incompatible "
+                f"({type(exc).__name__}). Reinstall the saved models or run the training command."
+            ) from exc
 
-            models["priority_ann"] = tf.keras.models.load_model(
-                MODELS / "priority_ann.keras", compile=False
-            )
-            classes["priority_ann"] = json.loads(
-                (MODELS / "priority_ann_classes.json").read_text(encoding="utf-8")
-            )
-        defaults = json.loads(
-            (MODELS / "priority_context_defaults.json").read_text(encoding="utf-8")
+
+def _load_uncached() -> Artifacts:
+    """Read every artifact once; called with the loader lock held."""
+    global _CACHE
+    models = {
+        "sentiment": joblib.load(MODELS / "sentiment_pipeline.joblib"),
+        "complaint_type": joblib.load(MODELS / "complaint_type_pipeline.joblib"),
+        "priority_text": joblib.load(MODELS / "priority_pipeline.joblib"),
+        "priority_context": joblib.load(MODELS / "priority_context_pipeline.joblib"),
+    }
+    classes = {
+        name: [str(label) for label in model.classes_]
+        for name, model in models.items()
+        if hasattr(model, "classes_")
+    }
+    if ANN_ENABLED:
+        import tensorflow as tf  # slow, memory-heavy import; only when asked for
+
+        models["priority_ann"] = tf.keras.models.load_model(
+            MODELS / "priority_ann.keras", compile=False
         )
-        policy = load_policy()
-        _CACHE = Artifacts(
-            models=models,
-            classes=classes,
-            defaults=defaults,
-            review_threshold=policy.probability_threshold,
-            model_version=MODEL_VERSION,
-            policy=policy.as_dict(),
+        classes["priority_ann"] = json.loads(
+            (MODELS / "priority_ann_classes.json").read_text(encoding="utf-8")
         )
-        return _CACHE
+    defaults = json.loads(
+        (MODELS / "priority_context_defaults.json").read_text(encoding="utf-8")
+    )
+    policy = load_policy()
+    _CACHE = Artifacts(
+        models=models,
+        classes=classes,
+        defaults=defaults,
+        review_threshold=policy.probability_threshold,
+        model_version=MODEL_VERSION,
+        policy=policy.as_dict(),
+    )
+    return _CACHE
 
 
 def review_threshold() -> float:
@@ -257,6 +290,9 @@ def analyze_frame(frame: pd.DataFrame) -> pd.DataFrame:
         )
     ]
     result["needs_review"] = [item["needs_review"] for item in decisions]
+    result["status"] = [
+        REVIEW_REQUIRED if item["needs_review"] else PREDICTED for item in decisions
+    ]
     result["review_reasons"] = [",".join(item["review_reasons"]) for item in decisions]
     result["priority_margin"] = [item["priority_margin"] for item in decisions]
     result["high_priority_probability"] = [item["high_priority_probability"] for item in decisions]
@@ -303,7 +339,13 @@ def analyze_text(
     order_value: float | None = None,
     days_as_customer: float | None = None,
 ) -> dict:
-    """Analyze one record and return a plain dict."""
+    """Analyze one record and return a plain dict with an explicit `status`.
+
+    Raises ValueError for input that holds no letter or digit (INVALID_INPUT) and
+    ModelUnavailable when the artifacts cannot be loaded (MODEL_UNAVAILABLE).
+    """
+    if not analyzable_text(text):
+        raise ValueError("feedback text must contain at least one letter or digit")
     artifacts = load_artifacts()
     frame = pd.DataFrame(
         [

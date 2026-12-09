@@ -135,6 +135,7 @@ python src/data/run_quality_report.py       # reports/data_quality.{json,md}
 python src/evaluation/snapshot_baseline.py  # reports/baseline_v1.json (hashes v1 artifacts)
 python src/evaluation/run_eval_v2.py        # reports/eval_v2.json + evaluation_report_v2.md
 python src/benchmark/run_benchmark.py       # candidates, ablations, probe, experiments.jsonl
+python src/evaluation/error_analysis.py     # reports/error_analysis.{json,md}
 python -m pytest                            # tests
 ```
 
@@ -149,8 +150,10 @@ curl -X POST http://127.0.0.1:8000/api/v1/predict \
 ```
 
 Returns labels, full probability distributions, `priority_margin`, `high_priority_probability`,
-`needs_review`, `review_reasons`, `suggested_team`/`suggested_sla_hours` (rule-based), and the model
-version. Set `API_KEY` to require `X-API-Key` on data routes.
+`needs_review`, `review_reasons`, `suggested_team`/`suggested_sla_hours` (rule-based), an explicit
+`status` (`PREDICTED` or `REVIEW_REQUIRED`) and the model version. Blank or punctuation-only text is
+rejected with 422; missing or incompatible artifacts answer 503 `model_unavailable`. Set `API_KEY`
+to require `X-API-Key` on data routes.
 
 ## Free deployment
 
@@ -173,8 +176,10 @@ src/benchmark/                 candidates, ablations, experiment log
 migrations/                    Alembic (initial revision)
 configs/                       review policy, app metadata
 reports/                       v1 + v2 metrics, data quality, experiments, baseline hashes
-docs/                          audit, architecture, model card, dataset card, limitations, testing, deployment
-tests/                         pytest suite
+docs/                          audit, architecture, model card, dataset card, label policy,
+                               limitations, testing, deployment, implementation tracker, release checklist
+tests/                         pytest suite (69 tests)
+data/sample_sanitized.csv      20-row sample for the bulk-CSV page
 ```
 
 ## Limitations

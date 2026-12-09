@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 from src.inference import (  # noqa: E402
     NOT_PROVIDED,
     add_ticket,
+    analyzable_text,
     analyze_text,
     explain_target,
     load_artifacts,
@@ -77,6 +78,8 @@ with st.form("analyze_form"):
 if submitted:
     if not text.strip():
         st.warning("Enter a feedback message first.")
+    elif not analyzable_text(text):
+        st.warning("The message needs at least one letter or digit.")
     else:
         with st.spinner("Running models..."):
             st.session_state["analysis"] = analyze_text(

@@ -1,0 +1,21 @@
+sample_id,feedback_text,sentiment,complaint_type,priority,channel,customer_type,order_value,days_as_customer
+S01,I am contacting support regarding this order. I am testing the feature and documenting what happens before contacting support.,Neutral,Technical Issue,Low,Website,Returning,26.93,345
+S02,I expected much better service. The return process has been frustrating and my money is still being held. Thank you for looking into this.,Negative,Returns & Refunds,Medium,Mobile App,New,11.36,214
+S03,I am very disappointed with this experience. The package was delayed and I received no useful delivery updates. I hope this can be addressed soon.,Negative,Delivery,High,Website,Loyal,47.95,372
+S04,I am very happy with how this was handled. The current price is fair compared with similar products. I wanted to share this feedback.,Positive,Pricing,Low,Website,New,90.5,217
+S05,I expected much better service. The representative was unhelpful and I had to contact support several times. I hope this can be addressed soon.,Negative,Customer Service,High,Phone,Returning,59.76,1060
+S06,"Overall, I am satisfied with the experience. The return was processed quickly and the refund arrived as expected. I wanted to share this feedback.",Positive,Returns & Refunds,Low,Phone,Returning,30.23,448
+S07,I am very happy with how this was handled. The order arrived earlier than expected and the package was in good condition. Please let me know what can be done.,Positive,Delivery,Medium,Website,Returning,63.05,230
+S08,I am following up on this matter. I contacted customer support yesterday and am waiting for a response. Thank you for looking into this.,Neutral,Customer Service,Medium,In-Store,Loyal,36.71,518
+S09,I am very happy with how this was handled. The order arrived earlier than expected and the package was in good condition.,Positive,Delivery,Low,In-Store,New,48.07,288
+S10,I expected much better service. The order arrived several days late and the tracking information was not updated. I hope this can be addressed soon.,Negative,Delivery,Medium,Mobile App,Returning,12.12,665
+S11,Everything worked out well in the end. The packaging was neat and provided good protection during shipping. I wanted to share this feedback.,Positive,Packaging,High,Email,New,34.06,506
+S12,This was a smooth and pleasant experience. The support team handled my request professionally. I hope this can be addressed soon.,Positive,Customer Service,High,Email,Returning,15.02,430
+S13,I am following up on this matter. The package is currently in transit according to the tracking information.,Neutral,Delivery,Medium,In-Store,Returning,19.99,340
+S14,I am unhappy with how this issue was handled. The box was crushed when it arrived and the contents were poorly protected.,Negative,Packaging,Low,Mobile App,Loyal,57.17,260
+S15,"Overall, I am satisfied with the experience. Customer service responded promptly and explained the solution clearly. I hope this can be addressed soon.",Positive,Customer Service,High,Phone,New,56.0,327
+S16,I am writing about a recent order. I have been using the product for about a week and am still evaluating it.,Neutral,Product Quality,Low,In-Store,Returning,19.58,151
+S17,I had a good experience with the team. The support team handled my request professionally.,Positive,Customer Service,Low,Mobile App,Returning,10.47,235
+S18,This has been a frustrating experience. The order arrived several days late and the tracking information was not updated.,Negative,Delivery,Low,Email,Returning,31.23,548
+S19,I am contacting support regarding this order. The package is currently in transit according to the tracking information.,Neutral,Delivery,Low,Mobile App,New,32.49,315
+S20,I am very disappointed with this experience. I was charged the wrong amount and the billing issue has not been corrected. Please let me know what can be done.,Negative,Billing,High,In-Store,New,65.68,368

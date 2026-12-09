@@ -1,0 +1,420 @@
+{
+  "generated_at": "2026-12-09T02:09:09+00:00",
+  "method": "priority errors from the cluster-grouped v2 holdout; sentiment and complaint errors from the out-of-template probe, because the holdout contains none",
+  "review_threshold": 0.4097,
+  "tasks": {
+    "priority": {
+      "task": "priority",
+      "evaluated_rows": 6022,
+      "errors": 3060,
+      "error_rate": 0.5081,
+      "error_categories": {
+        "high_repetition_template": 1812,
+        "low_confidence": 751,
+        "ambiguous_margin": 424,
+        "class_overlap": 73
+      },
+      "label_confusions": {
+        "true=Medium -> predicted=High": 834,
+        "true=Medium -> predicted=Low": 688,
+        "true=Low -> predicted=High": 471,
+        "true=Low -> predicted=Medium": 393,
+        "true=High -> predicted=Low": 356,
+        "true=High -> predicted=Medium": 318
+      },
+      "per_true_class_errors": {
+        "Low": 864,
+        "Medium": 1522,
+        "High": 674
+      },
+      "labels": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "examples": [
+        {
+          "example_id": "err-01",
+          "fingerprint": "bee637207a37",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4764,
+          "margin": 0.0785,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-02",
+          "fingerprint": "2f0586742e5d",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4727,
+          "margin": 0.0683,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-03",
+          "fingerprint": "94451ca638ff",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4715,
+          "margin": 0.0558,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-04",
+          "fingerprint": "47847aae7f47",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.47,
+          "margin": 0.0701,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-05",
+          "fingerprint": "6ca5156a4e07",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4669,
+          "margin": 0.0672,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-06",
+          "fingerprint": "bf51278a4764",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4659,
+          "margin": 0.0735,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-07",
+          "fingerprint": "5ae0be631e11",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4649,
+          "margin": 0.0636,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-08",
+          "fingerprint": "94451ca638ff",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4645,
+          "margin": 0.0462,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-09",
+          "fingerprint": "94451ca638ff",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4626,
+          "margin": 0.0563,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-10",
+          "fingerprint": "aad33a7aad92",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4624,
+          "margin": 0.0743,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-11",
+          "fingerprint": "314da12263f7",
+          "true_label": "Low",
+          "predicted_label": "High",
+          "confidence": 0.4624,
+          "margin": 0.0763,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-12",
+          "fingerprint": "bee637207a37",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4622,
+          "margin": 0.0502,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-13",
+          "fingerprint": "aaf321c51746",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4621,
+          "margin": 0.0697,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-14",
+          "fingerprint": "13128fdf7a11",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.462,
+          "margin": 0.0423,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-15",
+          "fingerprint": "3059db38096d",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4619,
+          "margin": 0.0718,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-16",
+          "fingerprint": "314da12263f7",
+          "true_label": "Medium",
+          "predicted_label": "High",
+          "confidence": 0.4605,
+          "margin": 0.0731,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-17",
+          "fingerprint": "226ddfa4892a",
+          "true_label": "Low",
+          "predicted_label": "High",
+          "confidence": 0.4597,
+          "margin": 0.0388,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-18",
+          "fingerprint": "5d599ca74eed",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4597,
+          "margin": 0.058,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-19",
+          "fingerprint": "94451ca638ff",
+          "true_label": "Medium",
+          "predicted_label": "Low",
+          "confidence": 0.4595,
+          "margin": 0.0393,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        },
+        {
+          "example_id": "err-20",
+          "fingerprint": "314da12263f7",
+          "true_label": "Low",
+          "predicted_label": "High",
+          "confidence": 0.4589,
+          "margin": 0.0784,
+          "category": "ambiguous_margin",
+          "note": "priority label conflicts within the same text family"
+        }
+      ],
+      "true_high_predicted_lower": 674,
+      "high_priority_risk_note": "Counts true High rows predicted Medium or Low. A missed High is the most expensive error in a triage queue, so it is reported separately."
+    },
+    "sentiment": {
+      "task": "sentiment",
+      "evaluated_rows": 16,
+      "errors": 8,
+      "error_rate": 0.5,
+      "error_categories": {
+        "out_of_template_wording": 8
+      },
+      "label_confusions": {
+        "true=Negative -> predicted=Neutral": 3,
+        "true=Negative -> predicted=Positive": 2,
+        "true=Neutral -> predicted=Positive": 2,
+        "true=Positive -> predicted=Negative": 1
+      },
+      "per_true_class_errors": {
+        "Positive": 1,
+        "Negative": 5,
+        "Neutral": 2
+      },
+      "labels": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ],
+      "examples": [
+        {
+          "example_id": "err-01",
+          "fingerprint": "d7eb8afe5606",
+          "true_label": "Neutral",
+          "predicted_label": "Positive",
+          "confidence": 0.7028,
+          "margin": 0.5195,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-02",
+          "fingerprint": "124bb80024b3",
+          "true_label": "Negative",
+          "predicted_label": "Neutral",
+          "confidence": 0.6982,
+          "margin": 0.507,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-03",
+          "fingerprint": "eeb37116aa8c",
+          "true_label": "Negative",
+          "predicted_label": "Positive",
+          "confidence": 0.633,
+          "margin": 0.4093,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-04",
+          "fingerprint": "5a8aeb219e62",
+          "true_label": "Negative",
+          "predicted_label": "Neutral",
+          "confidence": 0.5478,
+          "margin": 0.2678,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-05",
+          "fingerprint": "40f3b7e652a0",
+          "true_label": "Positive",
+          "predicted_label": "Negative",
+          "confidence": 0.4531,
+          "margin": 0.0645,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-06",
+          "fingerprint": "208006fd71cc",
+          "true_label": "Negative",
+          "predicted_label": "Positive",
+          "confidence": 0.4165,
+          "margin": 0.0471,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-07",
+          "fingerprint": "81710b091639",
+          "true_label": "Negative",
+          "predicted_label": "Neutral",
+          "confidence": 0.3932,
+          "margin": 0.0628,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-08",
+          "fingerprint": "e44acc1ce0f9",
+          "true_label": "Neutral",
+          "predicted_label": "Positive",
+          "confidence": 0.3648,
+          "margin": 0.0075,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        }
+      ]
+    },
+    "complaint_type": {
+      "task": "complaint_type",
+      "evaluated_rows": 16,
+      "errors": 4,
+      "error_rate": 0.25,
+      "error_categories": {
+        "out_of_template_wording": 4
+      },
+      "label_confusions": {
+        "true=Delivery -> predicted=Packaging": 1,
+        "true=Technical Issue -> predicted=Delivery": 1,
+        "true=Billing -> predicted=Delivery": 1,
+        "true=Technical Issue -> predicted=Product Quality": 1
+      },
+      "per_true_class_errors": {
+        "Delivery": 1,
+        "Technical Issue": 2,
+        "Billing": 1
+      },
+      "labels": [
+        "Billing",
+        "Customer Service",
+        "Delivery",
+        "Packaging",
+        "Pricing",
+        "Product Quality",
+        "Returns & Refunds",
+        "Technical Issue"
+      ],
+      "examples": [
+        {
+          "example_id": "err-01",
+          "fingerprint": "feebe647f86d",
+          "true_label": "Delivery",
+          "predicted_label": "Packaging",
+          "confidence": 0.7007,
+          "margin": 0.516,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-02",
+          "fingerprint": "eeb37116aa8c",
+          "true_label": "Technical Issue",
+          "predicted_label": "Delivery",
+          "confidence": 0.6221,
+          "margin": 0.5063,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-03",
+          "fingerprint": "8abfdea6760b",
+          "true_label": "Technical Issue",
+          "predicted_label": "Product Quality",
+          "confidence": 0.4757,
+          "margin": 0.0973,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        },
+        {
+          "example_id": "err-04",
+          "fingerprint": "0d471a40dcc1",
+          "true_label": "Billing",
+          "predicted_label": "Delivery",
+          "confidence": 0.3534,
+          "margin": 0.1239,
+          "category": "out_of_template_wording",
+          "note": "wording absent from the training templates"
+        }
+      ]
+    }
+  }
+}

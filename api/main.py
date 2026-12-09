@@ -35,6 +35,8 @@ from src import monitoring  # noqa: E402
 from src.config import app_version  # noqa: E402
 from src.inference import (  # noqa: E402
     MAX_TEXT_CHARS,
+    ModelUnavailable,
+    analyzable_text,
     analyze_frame,
     analyze_text,
     artifacts_info,
@@ -65,6 +67,8 @@ class FeedbackIn(BaseModel):
         value = value.strip()
         if not value:
             raise ValueError("text must not be blank")
+        if not analyzable_text(value):
+            raise ValueError("text must contain at least one letter or digit")
         return value
 
     @field_validator("channel", "customer_type")
@@ -169,6 +173,16 @@ async def validation_handler(request: Request, exc: RequestValidationError):
         for error in exc.errors()
     ]
     return JSONResponse(status_code=422, content={"error": "validation_error", "details": details})
+
+
+@app.exception_handler(ModelUnavailable)
+async def model_unavailable_handler(request: Request, exc: ModelUnavailable):
+    """Artifacts are absent or incompatible: report it as a service state, not a crash."""
+    LOGGER.error("model unavailable: %s", exc)
+    return JSONResponse(
+        status_code=503,
+        content={"error": "model_unavailable", "detail": str(exc)},
+    )
 
 
 @app.exception_handler(HTTPException)
