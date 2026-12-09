@@ -1,6 +1,5 @@
 """Shared inference layer for the Streamlit app and the FastAPI service."""
 from .core import (
-    INVALID_INPUT,
     MAX_BATCH_ROWS,
     MAX_TEXT_CHARS,
     MODEL_UNAVAILABLE,
@@ -26,7 +25,6 @@ from .policy import ReviewPolicy, explain_policy, load_policy, review_decision
 from .tickets import add_ticket, init_db, list_tickets, ticket_summary, update_ticket
 
 __all__ = [
-    "INVALID_INPUT",
     "MAX_BATCH_ROWS",
     "MAX_TEXT_CHARS",
     "MODEL_UNAVAILABLE",

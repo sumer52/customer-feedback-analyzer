@@ -43,12 +43,11 @@ ANN_ENABLED = os.environ.get("FEEDBACK_ENABLE_ANN", "1").strip().lower() not in 
 
 LOGGER = logging.getLogger("feedback_analyzer")
 
-# Explicit outcome of a single analysis. `INVALID_INPUT` is raised as a ValueError,
-# `MODEL_UNAVAILABLE` as ModelUnavailable, so callers can map them to UI states.
+# Outcome of a single analysis. Invalid text is a ValueError; missing artifacts are
+# ModelUnavailable, which carries MODEL_UNAVAILABLE for callers that map states to UI.
 PREDICTED = "PREDICTED"
 REVIEW_REQUIRED = "REVIEW_REQUIRED"
 MODEL_UNAVAILABLE = "MODEL_UNAVAILABLE"
-INVALID_INPUT = "INVALID_INPUT"
 
 
 class ModelUnavailable(RuntimeError):
@@ -98,20 +97,18 @@ def load_artifacts() -> Artifacts:
         if _CACHE is not None:
             return _CACHE
         try:
-            return _load_uncached()
-        except ModelUnavailable:
-            raise
+            _CACHE = _load_uncached()
         except Exception as exc:  # missing, corrupted or incompatible artifacts
             LOGGER.error("artifact load failed: %s: %s", type(exc).__name__, exc)
             raise ModelUnavailable(
                 f"Model artifacts in {MODELS} are missing or incompatible "
                 f"({type(exc).__name__}). Reinstall the saved models or run the training command."
             ) from exc
+        return _CACHE
 
 
 def _load_uncached() -> Artifacts:
     """Read every artifact once; called with the loader lock held."""
-    global _CACHE
     models = {
         "sentiment": joblib.load(MODELS / "sentiment_pipeline.joblib"),
         "complaint_type": joblib.load(MODELS / "complaint_type_pipeline.joblib"),
@@ -136,7 +133,7 @@ def _load_uncached() -> Artifacts:
         (MODELS / "priority_context_defaults.json").read_text(encoding="utf-8")
     )
     policy = load_policy()
-    _CACHE = Artifacts(
+    return Artifacts(
         models=models,
         classes=classes,
         defaults=defaults,
@@ -144,7 +141,6 @@ def _load_uncached() -> Artifacts:
         model_version=MODEL_VERSION,
         policy=policy.as_dict(),
     )
-    return _CACHE
 
 
 def review_threshold() -> float:
@@ -341,8 +337,8 @@ def analyze_text(
 ) -> dict:
     """Analyze one record and return a plain dict with an explicit `status`.
 
-    Raises ValueError for input that holds no letter or digit (INVALID_INPUT) and
-    ModelUnavailable when the artifacts cannot be loaded (MODEL_UNAVAILABLE).
+    Raises ValueError for input that holds no letter or digit and ModelUnavailable
+    when the artifacts cannot be loaded.
     """
     if not analyzable_text(text):
         raise ValueError("feedback text must contain at least one letter or digit")

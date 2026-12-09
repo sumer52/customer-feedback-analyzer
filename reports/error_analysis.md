@@ -1,6 +1,6 @@
 # Error analysis
 
-Generated: 2026-12-09T02:09:09+00:00
+Generated: 2026-12-09T02:22:28+00:00
 
 priority errors from the cluster-grouped v2 holdout; sentiment and complaint errors from the out-of-template probe, because the holdout contains none
 

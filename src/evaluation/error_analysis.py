@@ -121,7 +121,6 @@ def main() -> None:
                     str(row.feedback_text),
                     int(repetition.get(normalise_text(row.feedback_text), 0)),
                 ),
-                "note": "priority label conflicts within the same text family",
             }
         )
 
@@ -149,7 +148,6 @@ def main() -> None:
                     "confidence": round(float(ordered[0]), 4),
                     "margin": round(float(ordered[0] - ordered[1]), 4),
                     "category": "out_of_template_wording",
-                    "note": "wording absent from the training templates",
                 }
             )
 
@@ -164,10 +162,6 @@ def main() -> None:
             "priority": {
                 **_summarise("priority", priority_errors, len(test), priority_labels),
                 "true_high_predicted_lower": high_as_low,
-                "high_priority_risk_note": (
-                    "Counts true High rows predicted Medium or Low. A missed High is the most "
-                    "expensive error in a triage queue, so it is reported separately."
-                ),
             },
             "sentiment": _summarise(
                 "sentiment", probe_errors["sentiment"], len(probe), [str(c) for c in sentiment.classes_]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:09:09+00:00",
+  "generated_at": "2026-12-09T02:22:28+00:00",
   "method": "priority errors from the cluster-grouped v2 holdout; sentiment and complaint errors from the out-of-template probe, because the holdout contains none",
   "review_threshold": 0.4097,
   "tasks": {
@@ -40,8 +40,7 @@
           "predicted_label": "Low",
           "confidence": 0.4764,
           "margin": 0.0785,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-02",
@@ -50,8 +49,7 @@
           "predicted_label": "High",
           "confidence": 0.4727,
           "margin": 0.0683,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-03",
@@ -60,8 +58,7 @@
           "predicted_label": "Low",
           "confidence": 0.4715,
           "margin": 0.0558,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-04",
@@ -70,8 +67,7 @@
           "predicted_label": "High",
           "confidence": 0.47,
           "margin": 0.0701,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-05",
@@ -80,8 +76,7 @@
           "predicted_label": "Low",
           "confidence": 0.4669,
           "margin": 0.0672,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-06",
@@ -90,8 +85,7 @@
           "predicted_label": "High",
           "confidence": 0.4659,
           "margin": 0.0735,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-07",
@@ -100,8 +94,7 @@
           "predicted_label": "High",
           "confidence": 0.4649,
           "margin": 0.0636,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-08",
@@ -110,8 +103,7 @@
           "predicted_label": "Low",
           "confidence": 0.4645,
           "margin": 0.0462,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-09",
@@ -120,8 +112,7 @@
           "predicted_label": "Low",
           "confidence": 0.4626,
           "margin": 0.0563,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-10",
@@ -130,8 +121,7 @@
           "predicted_label": "High",
           "confidence": 0.4624,
           "margin": 0.0743,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-11",
@@ -140,8 +130,7 @@
           "predicted_label": "High",
           "confidence": 0.4624,
           "margin": 0.0763,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-12",
@@ -150,8 +139,7 @@
           "predicted_label": "Low",
           "confidence": 0.4622,
           "margin": 0.0502,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-13",
@@ -160,8 +148,7 @@
           "predicted_label": "High",
           "confidence": 0.4621,
           "margin": 0.0697,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-14",
@@ -170,8 +157,7 @@
           "predicted_label": "High",
           "confidence": 0.462,
           "margin": 0.0423,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-15",
@@ -180,8 +166,7 @@
           "predicted_label": "Low",
           "confidence": 0.4619,
           "margin": 0.0718,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-16",
@@ -190,8 +175,7 @@
           "predicted_label": "High",
           "confidence": 0.4605,
           "margin": 0.0731,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-17",
@@ -200,8 +184,7 @@
           "predicted_label": "High",
           "confidence": 0.4597,
           "margin": 0.0388,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-18",
@@ -210,8 +193,7 @@
           "predicted_label": "Low",
           "confidence": 0.4597,
           "margin": 0.058,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-19",
@@ -220,8 +202,7 @@
           "predicted_label": "Low",
           "confidence": 0.4595,
           "margin": 0.0393,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         },
         {
           "example_id": "err-20",
@@ -230,12 +211,10 @@
           "predicted_label": "High",
           "confidence": 0.4589,
           "margin": 0.0784,
-          "category": "ambiguous_margin",
-          "note": "priority label conflicts within the same text family"
+          "category": "ambiguous_margin"
         }
       ],
-      "true_high_predicted_lower": 674,
-      "high_priority_risk_note": "Counts true High rows predicted Medium or Low. A missed High is the most expensive error in a triage queue, so it is reported separately."
+      "true_high_predicted_lower": 674
     },
     "sentiment": {
       "task": "sentiment",
@@ -269,8 +248,7 @@
           "predicted_label": "Positive",
           "confidence": 0.7028,
           "margin": 0.5195,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-02",
@@ -279,8 +257,7 @@
           "predicted_label": "Neutral",
           "confidence": 0.6982,
           "margin": 0.507,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-03",
@@ -289,8 +266,7 @@
           "predicted_label": "Positive",
           "confidence": 0.633,
           "margin": 0.4093,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-04",
@@ -299,8 +275,7 @@
           "predicted_label": "Neutral",
           "confidence": 0.5478,
           "margin": 0.2678,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-05",
@@ -309,8 +284,7 @@
           "predicted_label": "Negative",
           "confidence": 0.4531,
           "margin": 0.0645,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-06",
@@ -319,8 +293,7 @@
           "predicted_label": "Positive",
           "confidence": 0.4165,
           "margin": 0.0471,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-07",
@@ -329,8 +302,7 @@
           "predicted_label": "Neutral",
           "confidence": 0.3932,
           "margin": 0.0628,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-08",
@@ -339,8 +311,7 @@
           "predicted_label": "Positive",
           "confidence": 0.3648,
           "margin": 0.0075,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         }
       ]
     },
@@ -381,8 +352,7 @@
           "predicted_label": "Packaging",
           "confidence": 0.7007,
           "margin": 0.516,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-02",
@@ -391,8 +361,7 @@
           "predicted_label": "Delivery",
           "confidence": 0.6221,
           "margin": 0.5063,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-03",
@@ -401,8 +370,7 @@
           "predicted_label": "Product Quality",
           "confidence": 0.4757,
           "margin": 0.0973,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         },
         {
           "example_id": "err-04",
@@ -411,8 +379,7 @@
           "predicted_label": "Delivery",
           "confidence": 0.3534,
           "margin": 0.1239,
-          "category": "out_of_template_wording",
-          "note": "wording absent from the training templates"
+          "category": "out_of_template_wording"
         }
       ]
     }
