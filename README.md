@@ -115,12 +115,13 @@ Shipped models replayed on three public datasets, one row per unique text, no re
 |---|---:|---:|---|
 | Sentiment — Flipkart reviews | 10,187 | 0.457 | 0.354 [0.345, 0.363] |
 | Sentiment — clothing reviews (rating heuristic) | 20,000 | 0.236 | 0.217 [0.211, 0.223] |
-| Complaint type — support tickets | 5,045 | 0.183 | 0.080 [0.076, 0.085] |
-| Priority — support tickets | 8,247 | 0.316 | 0.310 [0.300, 0.321] |
+| Complaint type — support tickets (synthetic) | 5,045 | 0.183 | 0.080 [0.076, 0.085] |
+| Priority — support tickets (synthetic) | 8,247 | 0.316 | 0.310 [0.300, 0.321] |
 
-Sentiment falls to 0.22–0.35 macro F1 on real review wording and complaint type is close to
-useless on ticket text. That is the clearest evidence that the in-domain scores come from template
-repetition. Dataset sources, licences and label rules: `docs/KAGGLE_DATASETS.md`.
+Sentiment falls to 0.22–0.35 macro F1 on real review wording. Complaint type is close to useless
+on the ticket text. The ticket set is **synthetic**: every description keeps the generator
+placeholders such as `{product_purchased}`, so those two rows are a template test, not a real-world
+test. Dataset sources, licences, provenance and label rules: `docs/KAGGLE_DATASETS.md`.
 
 ### Review policy
 

@@ -7,7 +7,7 @@ documented and deliberately not used. Nothing here trains or replaces a model.
 
 | Dataset | Licence | Rows | Unique texts | Use |
 |---|---|---:|---:|---|
-| [Customer Support Ticket Dataset](https://www.kaggle.com/datasets/suraj520/customer-support-ticket-dataset) | CC0 Public Domain | 8,469 | 8,325 | Complaint type and priority from real ticket text |
+| [Customer Support Ticket Dataset](https://www.kaggle.com/datasets/suraj520/customer-support-ticket-dataset) | CC0 Public Domain | 8,469 | 8,325 | Complaint type and priority on **synthetic** ticket text |
 | [Flipkart Product Customer Reviews](https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset) | not stated on the page | 205,050 | 10,405 | Sentiment on short product reviews |
 | [Women's E-Commerce Clothing Reviews](https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews) | CC0 Public Domain | 22,641 | 22,634 | Sentiment on long reviews (rating heuristic) |
 | [Customer Support on Twitter](https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter) | CC BY-NC-SA 4.0 | — | — | **Not downloaded** |
@@ -16,6 +16,30 @@ Why Twitter is skipped: over 3 million tweets with no sentiment, complaint or pr
 labels. It could only serve as unlabelled text, its licence is non-commercial, and the
 download is large. Guessing labels for it would break the rule against inventing data.
 `src/data/external_sources.py` lists it with `status: not downloaded` and the reason.
+
+## Provenance: the ticket set is synthetic
+
+The Customer Support Ticket Dataset is **not a record of real support tickets**. It is
+synthetic text made by a generator. The author does not claim it is real, and the file
+shows it:
+
+- All 8,469 `Ticket Description` values still contain the generator tokens
+  `{product_purchased}` or `{error_message}`. The values were never filled in. A real
+  export cannot contain them.
+- The descriptions come from a small set of sentence templates. The most common one
+  repeats 25 times, and the top repeated descriptions account for most of the file.
+- The names, emails and dates follow generator rules. The author states that the
+  `example.com` email domain is deliberate.
+
+Independent work agrees: a 2026 preprint on label noise lists the set as "synthetic ...
+created through synthetic methods" with a 54.7% noise rate. The report in
+`reports/external_datasets.md` now carries the measured share of texts with an unfilled
+placeholder.
+
+Effect on the numbers: `complaint_tickets` and `priority_tickets` are a **template-shift
+test**, not a real-world test. They show that the shipped models fail on other wording,
+but they cannot show how the models behave on a company's real tickets. Do not quote them
+as real-world accuracy.
 
 ## How to fetch them
 
@@ -55,19 +79,22 @@ The counts are in `reports/external_eval.json`.
 | Complaint type — tickets | 5,045 | 0.183 | 0.080 [0.076, 0.085] | 0.473 |
 | Priority — tickets | 8,247 | 0.316 | 0.310 [0.300, 0.321] | 0.370 |
 
-This is the most useful table in the project. It shows that the high in-domain scores
-come from template repetition, not language understanding. Sentiment on real, varied
-reviews drops to 0.22–0.35 macro F1. Complaint type on ticket text is close to useless
-(0.08) because the categories and wording are different.
+Sentiment on real, varied reviews drops to 0.22–0.35 macro F1. Complaint type on the
+synthetic ticket text is close to useless (0.08) because the templates and the categories
+differ from this project's training data. The ticket rows are a template test, not a
+real-world test; only the two sentiment sets use real customer reviews.
 
 The 20,000-row cap on the clothing set is a sampling step (`MAX_ROWS`), recorded in the
 JSON as `sampled_to`.
 
 ## What this does not prove
 
-- External labels are not human ground truth, except the ticket columns, which come from
-  the dataset author.
+- No external label here is verified human ground truth. The ticket labels are generator
+  output, the Flipkart labels are the author's, and the clothing labels are a rating
+  heuristic.
 - Low external scores do not show that a better model is impossible; they show that the
   shipped templates do not transfer.
+- The ticket results say nothing about real support tickets. A real, labelled ticket set
+  would be needed for that.
 - No external data is used for tuning. Any future model must keep an external set out of
   training to stay a fair test.

@@ -48,14 +48,21 @@ TASKS = [
         "source": "tickets",
         "target": "complaint_type",
         "model": "complaint_type_pipeline.joblib",
-        "note": "Only the three ticket types that map onto this project's taxonomy are scored.",
+        "note": (
+            "Synthetic, template-generated ticket text (see docs/KAGGLE_DATASETS.md); only the "
+            "three ticket types that map onto this project's taxonomy are scored."
+        ),
     },
     {
         "name": "priority_tickets",
         "source": "tickets",
         "target": "priority",
         "model": "priority_context_pipeline.joblib",
-        "note": "Critical is mapped to High. Labels come from the dataset, not from a queue policy.",
+        "note": (
+            "Critical is mapped to High. The text is synthetic (see docs/KAGGLE_DATASETS.md), so "
+            "this measures template shift, not real-world tickets. Labels come from the dataset, "
+            "not from a queue policy."
+        ),
     },
 ]
 
@@ -126,7 +133,8 @@ def main() -> None:
         "method": (
             "Shipped v1 artifacts replayed on external text. One row per unique text; texts with "
             "more than one label are dropped and counted. Intervals are 95% percentile bootstraps "
-            "over texts (500 resamples), valid here because these rows are independent."
+            "over texts (500 resamples), valid here because these rows are independent. The ticket "
+            "set is synthetic: it is a template test, not a real-world test."
         ),
         "tasks": results,
     }

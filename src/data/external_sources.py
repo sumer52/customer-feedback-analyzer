@@ -39,6 +39,8 @@ PRIORITY_MAP = {"Low": "Low", "Medium": "Medium", "High": "High", "Critical": "H
 
 SENTIMENT_MAP = {"positive": "Positive", "neutral": "Neutral", "negative": "Negative"}
 
+# Provenance is what the dataset author says, checked against the file where possible.
+# The ticket set is synthetic: every description keeps the generator's {placeholders}.
 SPECS: dict[str, dict] = {
     "tickets": {
         "slug": "suraj520/customer-support-ticket-dataset",
@@ -50,6 +52,14 @@ SPECS: dict[str, dict] = {
         "text_column": "Ticket Description",
         "tasks": ["complaint_type", "priority"],
         "status": "downloaded",
+        "provenance": "synthetic (template-generated), not real support records",
+        "provenance_note": (
+            "The author does not call the set real. The file supports this: every one of the 8,469 "
+            "descriptions still contains the template tokens {product_purchased} or "
+            "{error_message}, unsubstituted. The text is generated from a small number of sentence "
+            "templates; the 32 most common descriptions repeat 20-25 times. Tickets, names, emails "
+            "and dates were made by a generator, not exported from a support desk."
+        ),
     },
     "flipkart": {
         "slug": "niraliivaghani/flipkart-product-customer-reviews-dataset",
@@ -61,6 +71,7 @@ SPECS: dict[str, dict] = {
         "text_column": "Review",
         "tasks": ["sentiment"],
         "status": "downloaded",
+        "provenance": "not stated by the author",
     },
     "clothing": {
         "slug": "nicapotato/womens-ecommerce-clothing-reviews",
@@ -72,6 +83,7 @@ SPECS: dict[str, dict] = {
         "text_column": "Review Text",
         "tasks": ["sentiment"],
         "status": "downloaded",
+        "provenance": "real customer reviews published by a clothing retailer",
     },
     "twitter": {
         "slug": "thoughtvector/customer-support-on-twitter",
@@ -83,6 +95,7 @@ SPECS: dict[str, dict] = {
         "text_column": "text",
         "tasks": [],
         "status": "not downloaded",
+        "provenance": "real public tweets",
         "note": (
             "Over 3 million tweets. No sentiment, complaint or priority labels, so it can only "
             "serve as an unlabelled domain-shift sample. Not downloaded: size, and the "

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T02:47:48+00:00",
-  "method": "Shipped v1 artifacts replayed on external text. One row per unique text; texts with more than one label are dropped and counted. Intervals are 95% percentile bootstraps over texts (500 resamples), valid here because these rows are independent.",
+  "generated_at": "2026-12-09T03:07:58+00:00",
+  "method": "Shipped v1 artifacts replayed on external text. One row per unique text; texts with more than one label are dropped and counted. Intervals are 95% percentile bootstraps over texts (500 resamples), valid here because these rows are independent. The ticket set is synthetic: it is a template test, not a real-world test.",
   "tasks": [
     {
       "name": "sentiment_flipkart",
@@ -245,7 +245,7 @@
       "rows_labelled": 5133,
       "texts_with_conflicting_labels": 30,
       "texts_scored": 5045,
-      "note": "Only the three ticket types that map onto this project's taxonomy are scored.",
+      "note": "Synthetic, template-generated ticket text (see docs/KAGGLE_DATASETS.md); only the three ticket types that map onto this project's taxonomy are scored.",
       "metrics": {
         "accuracy": 0.18315163528245787,
         "precision_macro": 0.12871020287636376,
@@ -532,7 +532,7 @@
       "rows_labelled": 8469,
       "texts_with_conflicting_labels": 78,
       "texts_scored": 8247,
-      "note": "Critical is mapped to High. Labels come from the dataset, not from a queue policy.",
+      "note": "Critical is mapped to High. The text is synthetic (see docs/KAGGLE_DATASETS.md), so this measures template shift, not real-world tickets. Labels come from the dataset, not from a queue policy.",
       "metrics": {
         "accuracy": 0.3164787195343761,
         "precision_macro": 0.3348333343163967,

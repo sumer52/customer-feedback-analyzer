@@ -46,6 +46,13 @@ def _label_conflicts(frame: pd.DataFrame, column: str) -> dict:
     }
 
 
+def _placeholder_share(frame: pd.DataFrame) -> float:
+    """Share of texts that still hold an unfilled generator token such as {product_purchased}."""
+    if not len(frame):
+        return 0.0
+    return round(float(frame["text"].str.contains(r"\{[a-z_]+\}", regex=True).mean()), 4)
+
+
 def inspect(key: str) -> dict:
     spec = external_sources.SPECS[key]
     entry = {
@@ -57,6 +64,8 @@ def inspect(key: str) -> dict:
         "dataset_updated": spec["updated"],
         "tasks": spec["tasks"],
         "note": spec.get("note"),
+        "provenance": spec.get("provenance"),
+        "provenance_note": spec.get("provenance_note"),
         "label_source": _label_source(key),
     }
     if not external_sources.is_available(key):
@@ -90,6 +99,7 @@ def inspect(key: str) -> dict:
         entry[f"{column}_labelled_share"] = round(float(labelled.mean()), 4)
         entry[f"{column}_conflicts"] = _label_conflicts(frame, column)
     if key == "tickets":
+        entry["template_placeholder_share"] = _placeholder_share(frame)
         entry["complaint_unmapped_types"] = external_sources.COMPLAINT_UNMAPPED
         entry["priority_mapping"] = external_sources.PRIORITY_MAP
     return entry
@@ -117,21 +127,30 @@ def render_markdown(report: dict) -> str:
         "Used only to test the shipped models on language from another domain. Downloads go to",
         "`data/external/raw/` and are not committed.",
         "",
-        "| Dataset | Licence | Status | Rows | Unique texts | Duplicate share |",
-        "|---|---|---|---:|---:|---:|",
+        "| Dataset | Licence | Provenance | Status | Rows | Unique texts | Duplicate share |",
+        "|---|---|---|---|---:|---:|---:|",
     ]
     for entry in report["datasets"]:
         rows = f"{entry['rows']:,}" if entry.get("rows") is not None else "—"
         unique = f"{entry['unique_texts']:,}" if entry.get("unique_texts") else "—"
         duplicate = f"{entry['duplicate_text_share']:.1%}" if entry.get("duplicate_text_share") is not None else "—"
         lines.append(
-            f"| [{entry['title']}]({entry['url']}) | {entry['license']} | {entry['status']} | "
+            f"| [{entry['title']}]({entry['url']}) | {entry['license']} | "
+            f"{entry.get('provenance') or 'not stated'} | {entry['status']} | "
             f"{rows} | {unique} | {duplicate} |"
         )
     for entry in report["datasets"]:
         lines += ["", f"## {entry['title']}", ""]
         if entry.get("note"):
             lines.append(f"- Note: {entry['note']}")
+        lines.append(f"- Provenance: {entry.get('provenance') or 'not stated'}")
+        if entry.get("provenance_note"):
+            lines.append(f"- Provenance check: {entry['provenance_note']}")
+        if entry.get("template_placeholder_share") is not None:
+            lines.append(
+                "- Texts that keep an unfilled template token, measured in the file: "
+                f"{entry['template_placeholder_share']:.1%}"
+            )
         lines.append(f"- Label source: {entry['label_source']}")
         if entry.get("pii_columns_dropped"):
             lines.append(f"- Dropped before any use: {', '.join(entry['pii_columns_dropped'])}")

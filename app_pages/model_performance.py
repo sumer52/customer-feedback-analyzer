@@ -280,6 +280,7 @@ if external_sources:
                 {
                     "Dataset": entry["title"],
                     "Licence": entry["license"],
+                    "Provenance": entry.get("provenance") or "not stated",
                     "Status": entry["status"],
                     "Rows": entry.get("rows"),
                     "Unique texts": entry.get("unique_texts"),
@@ -292,8 +293,9 @@ if external_sources:
         hide_index=True,
     )
     st.caption(
-        "Downloads stay in data/external/ and are not committed. The Twitter set has no labels and "
-        "is not downloaded; see docs/KAGGLE_DATASETS.md."
+        "Downloads stay in data/external/ and are not committed. The ticket set is synthetic: every "
+        "text keeps its generator placeholder, so it tests templates, not real tickets. The Twitter "
+        "set has no labels and is not downloaded; see docs/KAGGLE_DATASETS.md."
     )
 
 section("Known limitations")

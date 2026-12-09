@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:46:24+00:00",
+  "generated_at": "2026-12-09T03:06:51+00:00",
   "datasets": [
     {
       "key": "tickets",
@@ -13,6 +13,8 @@
         "priority"
       ],
       "note": null,
+      "provenance": "synthetic (template-generated), not real support records",
+      "provenance_note": "The author does not call the set real. The file supports this: every one of the 8,469 descriptions still contains the template tokens {product_purchased} or {error_message}, unsubstituted. The text is generated from a small number of sentence templates; the 32 most common descriptions repeat 20-25 times. Tickets, names, emails and dates were made by a generator, not exported from a support desk.",
       "label_source": "Ticket Type and Ticket Priority columns, as published by the dataset author",
       "status": "downloaded",
       "file": "data/external/raw/suraj520_customer-support-ticket-dataset/customer_support_tickets.csv",
@@ -50,6 +52,7 @@
         "unique_labelled_texts": 8325,
         "share": 0.0094
       },
+      "template_placeholder_share": 1.0,
       "complaint_unmapped_types": [
         "Cancellation request",
         "Product inquiry"
@@ -72,6 +75,8 @@
         "sentiment"
       ],
       "note": null,
+      "provenance": "not stated by the author",
+      "provenance_note": null,
       "label_source": "Sentiment column, as published by the dataset author (not independently verified)",
       "status": "downloaded",
       "file": "data/external/raw/niraliivaghani_flipkart-product-customer-reviews-dataset/Dataset-SA.csv",
@@ -105,6 +110,8 @@
         "sentiment"
       ],
       "note": null,
+      "provenance": "real customer reviews published by a clothing retailer",
+      "provenance_note": null,
       "label_source": "derived heuristic: Rating >= 4 Positive, 3 Neutral, <= 2 Negative. This is not a human sentiment annotation.",
       "status": "downloaded",
       "file": "data/external/raw/nicapotato_womens-ecommerce-clothing-reviews/Womens Clothing E-Commerce Reviews.csv",
@@ -136,6 +143,8 @@
       "dataset_updated": "2017-12-03",
       "tasks": [],
       "note": "Over 3 million tweets. No sentiment, complaint or priority labels, so it can only serve as an unlabelled domain-shift sample. Not downloaded: size, and the non-commercial licence would restrict redistribution of any derived data.",
+      "provenance": "real public tweets",
+      "provenance_note": null,
       "label_source": "none",
       "status": "not_downloaded",
       "rows": null

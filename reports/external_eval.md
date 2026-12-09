@@ -1,8 +1,8 @@
 # External evaluation
 
-Generated: 2026-12-09T02:47:48+00:00
+Generated: 2026-12-09T03:07:58+00:00
 
-Shipped v1 artifacts replayed on external text. One row per unique text; texts with more than one label are dropped and counted. Intervals are 95% percentile bootstraps over texts (500 resamples), valid here because these rows are independent.
+Shipped v1 artifacts replayed on external text. One row per unique text; texts with more than one label are dropped and counted. Intervals are 95% percentile bootstraps over texts (500 resamples), valid here because these rows are independent. The ticket set is synthetic: it is a template test, not a real-world test.
 
 | Task | Texts scored | Accuracy | Macro F1 [95% CI] | Mean confidence |
 |---|---:|---:|---|---:|
@@ -35,7 +35,7 @@ Shipped v1 artifacts replayed on external text. One row per unique text; texts w
 
 ## complaint_tickets
 
-- Only the three ticket types that map onto this project's taxonomy are scored.
+- Synthetic, template-generated ticket text (see docs/KAGGLE_DATASETS.md); only the three ticket types that map onto this project's taxonomy are scored.
 - Rows loaded 8,469, labelled 5,133, unique texts 8,325, dropped for conflicting labels 30, scored 5,045.
 
 | Class | Precision | Recall | F1 | Support |
@@ -51,7 +51,7 @@ Shipped v1 artifacts replayed on external text. One row per unique text; texts w
 
 ## priority_tickets
 
-- Critical is mapped to High. Labels come from the dataset, not from a queue policy.
+- Critical is mapped to High. The text is synthetic (see docs/KAGGLE_DATASETS.md), so this measures template shift, not real-world tickets. Labels come from the dataset, not from a queue policy.
 - Rows loaded 8,469, labelled 8,469, unique texts 8,325, dropped for conflicting labels 78, scored 8,247.
 
 | Class | Precision | Recall | F1 | Support |
