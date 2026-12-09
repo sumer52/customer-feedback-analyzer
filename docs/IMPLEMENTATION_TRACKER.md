@@ -26,7 +26,7 @@ proves it. Written against the repository at the commit that added this file. St
 | 10 | Streamlit frontend | VERIFIED (UI not viewed in this session) | `app.py`, `app_pages/` with 7 pages; `ui/theme.py`. Page modules import and render without exceptions; `tests/test_smoke.py` loads artifacts and reports. Mobile layout and browser interaction were **not** re-checked in this session. |
 | 11 | Shared inference contract | VERIFIED | `src/inference/core.py`, `src/inference/__init__.py`; `tests/test_contract.py` (8 tests). Statuses `PREDICTED`, `REVIEW_REQUIRED`, `MODEL_UNAVAILABLE`, `INVALID_INPUT`; missing artifacts raise `ModelUnavailable`; the API maps it to 503 `model_unavailable`. |
 | 12 | Automated tests | VERIFIED | `python -m pytest -q` → 69 passed; `ruff check src api app.py app_pages ui tests` → clean. Suites cover validation, leakage, determinism, serialization, abstention, empty/punctuation/emoji/multilingual/long input, corrupted artifacts, API errors. |
-| 13 | GitHub Actions CI | PARTIAL | `.github/workflows/ci.yml` runs Ruff, pytest and an Alembic upgrade. The last three `main` runs failed: CI installed a newer `fastapi` whose telemetry broke `TestClient`. Fixed by pinning `fastapi==0.165.1` / `starlette==1.10.0` in `requirements.txt`; the green run must be seen on GitHub. |
+| 13 | GitHub Actions CI | VERIFIED | `.github/workflows/ci.yml` runs Ruff, pytest and an Alembic upgrade. Three earlier `main` runs failed because CI resolved a newer `fastapi` whose telemetry broke `TestClient`; pinning `fastapi==0.165.1` / `starlette==1.10.0` fixed it. Run [48211219967](https://github.com/sumer52/customer-feedback-analyzer/actions/runs/48211219967) on commit `fe1f09f` is green: lint, 69 tests and migrations all passed. |
 | 14 | Reproducibility and tracking | VERIFIED | Dataset hash in `docs/DATASET_CARD.md`; seeds in `src/evaluation/*.py`; `reports/experiments.jsonl`, `reports/baseline_v1.json` (artifact hashes), pinned `requirements*.txt`; commands in `README.md`. |
 | 15 | Privacy and responsible ML | VERIFIED | `src/data/validation.py::text_fingerprint`; `docs/DATASET_CARD.md`; logs exclude text (`api/main.py`); `MAX_TEXT_CHARS`, 200-record API batch limit, 1,000-row CSV limit; no external AI calls; `docs/LIMITATIONS.md`. |
 | 16 | Streamlit Cloud deployment prep | VERIFIED (local), BLOCKED (hosted) | `.streamlit/config.toml`, `packages.txt`, `Dockerfile`, `render.yaml`, `secrets`→env bridge in `app.py`, `docs/DEPLOYMENT.md`. No hosted URL: needs the user's Streamlit/Render/Neon accounts. |
@@ -53,7 +53,7 @@ proves it. Written against the repository at the commit that added this file. St
 | F5 Documented failures and target limits | PASS | `reports/error_analysis.md`, `docs/LIMITATIONS.md`, `docs/label_policy.md`. |
 | F6 Calibrated or qualified confidence with safe abstention | PASS | ECE/Brier in `eval_v2.json`; `tests/test_policy.py`; `docs/LIMITATIONS.md` §4–5. |
 | F7 One Streamlit frontend handles valid and invalid input | PASS | `app_pages/analyze.py` guards empty and punctuation-only text; `tests/test_contract.py`. |
-| F8 Passing automated tests and CI | PARTIAL | 69/69 tests pass locally; CI was red on `main` and is fixed here, pending a green run on GitHub. |
+| F8 Passing automated tests and CI | PASS | 69/69 tests pass locally; CI run 48211219967 on `fe1f09f` is green (lint, tests, migrations). |
 | F9 Reproducible setup, training, evaluation, launch | PASS | `README.md` quickstart and reproduce commands; `requirements*.txt` pinned. |
 | F10 Live app or reproducible local alternative with visible version and metrics | PARTIAL | Local dashboard and API start and serve; no hosted URL (accounts required). Model version and metrics are shown on the Overview, Model performance and Settings pages. |
 | F11 Truthful claims | PASS | `README.md` reports measured numbers and the probe failure; no business-impact claims. |
@@ -62,17 +62,16 @@ proves it. Written against the repository at the commit that added this file. St
 
 Counting the 17 phases as the denominator, with 11 gates reported separately:
 
-- Fully verified: **14 / 17** phases (82%).
-- Partial: **2 / 17** (CI green run, hosted deployment prep versus hosted run).
-- Blocked: **1 / 17** (hosted deployment).
+- Fully verified: **16 / 17** phases (94%): 1–15 and 17.
+- Partial: **0 / 17**.
+- Blocked: **1 / 17** (phase 16: files and local checks are done, the hosted run needs the user's accounts).
 - Deferred: transformer candidates, SHAP/ANN attribution, PII redaction, fairness audit —
   documented in `docs/LIMITATIONS.md` §7 with the reason.
-- Gates: 9 PASS, 2 PARTIAL (F8, F10), 0 FAIL of 11.
+- Gates: 10 PASS, 1 PARTIAL (F10, hosted deployment), 0 FAIL of 11.
 
 ## Next executable steps
 
-1. Push this commit and confirm the CI run turns green (it pins fastapi/starlette).
-2. Deploy the dashboard on Streamlit Community Cloud and the API on Render with Neon, following
+1. Deploy the dashboard on Streamlit Community Cloud and the API on Render with Neon, following
    `docs/DEPLOYMENT.md`, then load both public URLs and record the result here.
-3. Optional: confidence intervals per class; a second out-of-template probe written by someone else
+2. Optional: confidence intervals per class; a second out-of-template probe written by someone else
    to test whether the 0.50 sentiment result holds.
