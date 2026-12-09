@@ -4,6 +4,7 @@ Everything here is pure NumPy/scikit-learn so it can be unit tested quickly.
 """
 from __future__ import annotations
 
+import warnings
 from collections import defaultdict
 
 import numpy as np
@@ -173,19 +174,26 @@ def per_class_bootstrap_ci(
         diagonal = np.diag(matrix).astype(float)
         predicted_total = matrix.sum(axis=0).astype(float)
         actual_total = matrix.sum(axis=1).astype(float)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            precision = diagonal / predicted_total
-            recall = diagonal / actual_total
-            f1 = 2 * precision * recall / (precision + recall)
+        # zero_division=0, the same rule scikit-learn uses for the point estimates: a class
+        # that is never predicted scores 0, so macro F1 stays comparable across resamples.
+        precision = np.divide(diagonal, predicted_total, out=np.zeros(n_classes), where=predicted_total > 0)
+        recall = np.divide(diagonal, actual_total, out=np.zeros(n_classes), where=actual_total > 0)
+        denominator = precision + recall
+        f1 = np.divide(
+            2 * precision * recall, denominator, out=np.zeros(n_classes), where=denominator > 0
+        )
         samples[iteration, :n_classes] = precision
         samples[iteration, n_classes:2 * n_classes] = recall
         samples[iteration, 2 * n_classes:3 * n_classes] = f1
-        samples[iteration, -1] = np.nanmean(f1)
+        samples[iteration, -1] = f1.mean()
 
     lower, upper = 100 * (alpha / 2), 100 * (1 - alpha / 2)
 
     def interval(values) -> list[float | None]:
-        bounds = np.nanpercentile(values, [lower, upper])
+        with warnings.catch_warnings():
+            # A class with no prediction in any resample yields an all-NaN slice.
+            warnings.simplefilter("ignore", RuntimeWarning)
+            bounds = np.nanpercentile(values, [lower, upper])
         return [None if not np.isfinite(bound) else round(float(bound), 4) for bound in bounds]
 
     per_class = {

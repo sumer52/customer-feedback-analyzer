@@ -1,6 +1,6 @@
 # Evaluation Report v2 — near-duplicate-aware split
 
-Generated: 2026-12-09T02:31:29+00:00 · runtime 14.1s
+Generated: 2026-12-09T02:44:52+00:00 · runtime 35.2s
 
 ## Why this report exists
 

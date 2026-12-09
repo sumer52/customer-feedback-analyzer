@@ -1,0 +1,645 @@
+{
+  "generated_at": "2026-12-09T02:47:48+00:00",
+  "method": "Shipped v1 artifacts replayed on external text. One row per unique text; texts with more than one label are dropped and counted. Intervals are 95% percentile bootstraps over texts (500 resamples), valid here because these rows are independent.",
+  "tasks": [
+    {
+      "name": "sentiment_flipkart",
+      "source": "flipkart",
+      "rows_loaded": 205050,
+      "unique_texts": 10405,
+      "rows_labelled": 205050,
+      "texts_with_conflicting_labels": 218,
+      "texts_scored": 10187,
+      "note": "Dataset author's Sentiment column. Not verified human ground truth.",
+      "metrics": {
+        "accuracy": 0.4567586139197016,
+        "precision_macro": 0.41647902383210483,
+        "recall_macro": 0.43360451353023094,
+        "f1_macro": 0.35433317932055663,
+        "precision_micro": 0.4567586139197016,
+        "recall_micro": 0.4567586139197016,
+        "f1_micro": 0.4567586139197016,
+        "labels": [
+          "Negative",
+          "Neutral",
+          "Positive"
+        ],
+        "per_class": {
+          "Negative": {
+            "precision": 0.30662585523946706,
+            "recall": 0.7755009107468124,
+            "f1": 0.43948387096774194,
+            "support": 2196
+          },
+          "Neutral": {
+            "precision": 0.06069364161849711,
+            "recall": 0.13680781758957655,
+            "f1": 0.08408408408408409,
+            "support": 614
+          },
+          "Positive": {
+            "precision": 0.8821175746383503,
+            "recall": 0.38850481225430394,
+            "f1": 0.5394315829098438,
+            "support": 7377
+          }
+        },
+        "confusion_matrix": [
+          [
+            1703,
+            217,
+            276
+          ],
+          [
+            423,
+            84,
+            107
+          ],
+          [
+            3428,
+            1083,
+            2866
+          ]
+        ],
+        "support": 10187,
+        "ci_95": {
+          "method": "percentile bootstrap, 500 resamples, 95% interval",
+          "seed": 42,
+          "groups": 10187,
+          "rows": 10187,
+          "per_class": {
+            "Negative": {
+              "precision": [
+                0.2946,
+                0.3191
+              ],
+              "recall": [
+                0.7577,
+                0.7923
+              ],
+              "f1": [
+                0.4254,
+                0.4548
+              ]
+            },
+            "Neutral": {
+              "precision": [
+                0.0487,
+                0.0724
+              ],
+              "recall": [
+                0.1115,
+                0.1638
+              ],
+              "f1": [
+                0.0681,
+                0.1002
+              ]
+            },
+            "Positive": {
+              "precision": [
+                0.8705,
+                0.8932
+              ],
+              "recall": [
+                0.3766,
+                0.4004
+              ],
+              "f1": [
+                0.5277,
+                0.5519
+              ]
+            }
+          },
+          "macro_f1": [
+            0.3455,
+            0.3632
+          ]
+        },
+        "mean_confidence": 0.572
+      }
+    },
+    {
+      "name": "sentiment_clothing",
+      "source": "clothing",
+      "rows_loaded": 22641,
+      "unique_texts": 22634,
+      "rows_labelled": 22641,
+      "texts_with_conflicting_labels": 0,
+      "sampled_to": 20000,
+      "texts_scored": 20000,
+      "note": "Rating-derived label (>=4 Positive, 3 Neutral, <=2 Negative). Heuristic, not annotation.",
+      "metrics": {
+        "accuracy": 0.23625,
+        "precision_macro": 0.3590905310369341,
+        "recall_macro": 0.3573310346925265,
+        "f1_macro": 0.21681182967924606,
+        "precision_micro": 0.23625,
+        "recall_micro": 0.23625,
+        "f1_micro": 0.23625,
+        "labels": [
+          "Negative",
+          "Neutral",
+          "Positive"
+        ],
+        "per_class": {
+          "Negative": {
+            "precision": 0.1228054298642534,
+            "recall": 0.6489717838354854,
+            "f1": 0.2065291834715775,
+            "support": 2091
+          },
+          "Neutral": {
+            "precision": 0.10644651326190058,
+            "recall": 0.24396135265700483,
+            "f1": 0.1482206188088541,
+            "support": 2484
+          },
+          "Positive": {
+            "precision": 0.8480196499846484,
+            "recall": 0.17905996758508913,
+            "f1": 0.2956856867573065,
+            "support": 15425
+          }
+        },
+        "confusion_matrix": [
+          [
+            1357,
+            497,
+            237
+          ],
+          [
+            1620,
+            606,
+            258
+          ],
+          [
+            8073,
+            4590,
+            2762
+          ]
+        ],
+        "support": 20000,
+        "ci_95": {
+          "method": "percentile bootstrap, 500 resamples, 95% interval",
+          "seed": 42,
+          "groups": 20000,
+          "rows": 20000,
+          "per_class": {
+            "Negative": {
+              "precision": [
+                0.1165,
+                0.1285
+              ],
+              "recall": [
+                0.6273,
+                0.6691
+              ],
+              "f1": [
+                0.1971,
+                0.2155
+              ]
+            },
+            "Neutral": {
+              "precision": [
+                0.0986,
+                0.1151
+              ],
+              "recall": [
+                0.227,
+                0.2619
+              ],
+              "f1": [
+                0.1389,
+                0.1597
+              ]
+            },
+            "Positive": {
+              "precision": [
+                0.8349,
+                0.8604
+              ],
+              "recall": [
+                0.1735,
+                0.1855
+              ],
+              "f1": [
+                0.2874,
+                0.3044
+              ]
+            }
+          },
+          "macro_f1": [
+            0.2113,
+            0.2227
+          ]
+        },
+        "mean_confidence": 0.58
+      }
+    },
+    {
+      "name": "complaint_tickets",
+      "source": "tickets",
+      "rows_loaded": 8469,
+      "unique_texts": 8325,
+      "rows_labelled": 5133,
+      "texts_with_conflicting_labels": 30,
+      "texts_scored": 5045,
+      "note": "Only the three ticket types that map onto this project's taxonomy are scored.",
+      "metrics": {
+        "accuracy": 0.18315163528245787,
+        "precision_macro": 0.12871020287636376,
+        "recall_macro": 0.06910624809787355,
+        "f1_macro": 0.0804973375069237,
+        "precision_micro": 0.18315163528245787,
+        "recall_micro": 0.18315163528245787,
+        "f1_micro": 0.18315163528245787,
+        "labels": [
+          "Billing",
+          "Customer Service",
+          "Delivery",
+          "Packaging",
+          "Pricing",
+          "Product Quality",
+          "Returns & Refunds",
+          "Technical Issue"
+        ],
+        "per_class": {
+          "Billing": {
+            "precision": 0.30515297906602257,
+            "recall": 0.23496590204587725,
+            "f1": 0.26549912434325745,
+            "support": 1613
+          },
+          "Customer Service": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Delivery": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Packaging": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Pricing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Product Quality": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "Returns & Refunds": {
+            "precision": 0.375,
+            "recall": 0.03667054714784633,
+            "f1": 0.06680805938494168,
+            "support": 1718
+          },
+          "Technical Issue": {
+            "precision": 0.3495286439448876,
+            "recall": 0.2812135355892649,
+            "f1": 0.3116715163271904,
+            "support": 1714
+          }
+        },
+        "confusion_matrix": [
+          [
+            379,
+            304,
+            19,
+            12,
+            32,
+            383,
+            47,
+            437
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            427,
+            307,
+            15,
+            20,
+            33,
+            393,
+            63,
+            460
+          ],
+          [
+            436,
+            319,
+            15,
+            15,
+            40,
+            349,
+            58,
+            482
+          ]
+        ],
+        "support": 5045,
+        "ci_95": {
+          "method": "percentile bootstrap, 500 resamples, 95% interval",
+          "seed": 42,
+          "groups": 5045,
+          "rows": 5045,
+          "per_class": {
+            "Billing": {
+              "precision": [
+                0.2792,
+                0.3325
+              ],
+              "recall": [
+                0.2146,
+                0.2561
+              ],
+              "f1": [
+                0.2437,
+                0.2879
+              ]
+            },
+            "Customer Service": {
+              "precision": [
+                0.0,
+                0.0
+              ],
+              "recall": [
+                0.0,
+                0.0
+              ],
+              "f1": [
+                0.0,
+                0.0
+              ]
+            },
+            "Delivery": {
+              "precision": [
+                0.0,
+                0.0
+              ],
+              "recall": [
+                0.0,
+                0.0
+              ],
+              "f1": [
+                0.0,
+                0.0
+              ]
+            },
+            "Packaging": {
+              "precision": [
+                0.0,
+                0.0
+              ],
+              "recall": [
+                0.0,
+                0.0
+              ],
+              "f1": [
+                0.0,
+                0.0
+              ]
+            },
+            "Pricing": {
+              "precision": [
+                0.0,
+                0.0
+              ],
+              "recall": [
+                0.0,
+                0.0
+              ],
+              "f1": [
+                0.0,
+                0.0
+              ]
+            },
+            "Product Quality": {
+              "precision": [
+                0.0,
+                0.0
+              ],
+              "recall": [
+                0.0,
+                0.0
+              ],
+              "f1": [
+                0.0,
+                0.0
+              ]
+            },
+            "Returns & Refunds": {
+              "precision": [
+                0.3082,
+                0.4468
+              ],
+              "recall": [
+                0.0284,
+                0.046
+              ],
+              "f1": [
+                0.0523,
+                0.0833
+              ]
+            },
+            "Technical Issue": {
+              "precision": [
+                0.328,
+                0.3757
+              ],
+              "recall": [
+                0.2593,
+                0.3024
+              ],
+              "f1": [
+                0.2915,
+                0.3336
+              ]
+            }
+          },
+          "macro_f1": [
+            0.076,
+            0.085
+          ]
+        },
+        "mean_confidence": 0.4727
+      }
+    },
+    {
+      "name": "priority_tickets",
+      "source": "tickets",
+      "rows_loaded": 8469,
+      "unique_texts": 8325,
+      "rows_labelled": 8469,
+      "texts_with_conflicting_labels": 78,
+      "texts_scored": 8247,
+      "note": "Critical is mapped to High. Labels come from the dataset, not from a queue policy.",
+      "metrics": {
+        "accuracy": 0.3164787195343761,
+        "precision_macro": 0.3348333343163967,
+        "recall_macro": 0.33415176413444686,
+        "f1_macro": 0.31021587042786863,
+        "precision_micro": 0.3164787195343761,
+        "recall_micro": 0.3164787195343761,
+        "f1_micro": 0.3164787195343761,
+        "labels": [
+          "High",
+          "Low",
+          "Medium"
+        ],
+        "per_class": {
+          "High": {
+            "precision": 0.5040495474035255,
+            "recall": 0.2567338024751274,
+            "f1": 0.34019292604501605,
+            "support": 4121
+          },
+          "Low": {
+            "precision": 0.24207235372934346,
+            "recall": 0.2715430861723447,
+            "f1": 0.25596221959858323,
+            "support": 1996
+          },
+          "Medium": {
+            "precision": 0.2583781018163213,
+            "recall": 0.47417840375586856,
+            "f1": 0.3344924656400066,
+            "support": 2130
+          }
+        },
+        "confusion_matrix": [
+          [
+            1058,
+            1126,
+            1937
+          ],
+          [
+            492,
+            542,
+            962
+          ],
+          [
+            549,
+            571,
+            1010
+          ]
+        ],
+        "support": 8247,
+        "ci_95": {
+          "method": "percentile bootstrap, 500 resamples, 95% interval",
+          "seed": 42,
+          "groups": 8247,
+          "rows": 8247,
+          "per_class": {
+            "High": {
+              "precision": [
+                0.4828,
+                0.5256
+              ],
+              "recall": [
+                0.2437,
+                0.2706
+              ],
+              "f1": [
+                0.3258,
+                0.356
+              ]
+            },
+            "Low": {
+              "precision": [
+                0.2247,
+                0.2602
+              ],
+              "recall": [
+                0.2523,
+                0.2909
+              ],
+              "f1": [
+                0.2399,
+                0.2729
+              ]
+            },
+            "Medium": {
+              "precision": [
+                0.2451,
+                0.2722
+              ],
+              "recall": [
+                0.4547,
+                0.4968
+              ],
+              "f1": [
+                0.3192,
+                0.3509
+              ]
+            }
+          },
+          "macro_f1": [
+            0.3005,
+            0.3205
+          ]
+        },
+        "mean_confidence": 0.37
+      }
+    }
+  ]
+}

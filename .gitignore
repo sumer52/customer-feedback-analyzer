@@ -10,3 +10,6 @@ __pycache__/
 data/tickets.db
 ci_migrations.db
 .coverage
+
+# External Kaggle downloads: raw data is fetched, never committed.
+data/external/

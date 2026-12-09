@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-09T02:46:24+00:00",
+  "datasets": [
+    {
+      "key": "tickets",
+      "title": "Customer Support Ticket Dataset",
+      "url": "https://www.kaggle.com/datasets/suraj520/customer-support-ticket-dataset",
+      "slug": "suraj520/customer-support-ticket-dataset",
+      "license": "CC0: Public Domain",
+      "dataset_updated": "2023-06-02",
+      "tasks": [
+        "complaint_type",
+        "priority"
+      ],
+      "note": null,
+      "label_source": "Ticket Type and Ticket Priority columns, as published by the dataset author",
+      "status": "downloaded",
+      "file": "data/external/raw/suraj520_customer-support-ticket-dataset/customer_support_tickets.csv",
+      "sha256": "b06a9cde84da65db388bd964d75f88ee1eed96607cf75d0c35f09c3f11bf8bea",
+      "bytes": 3945533,
+      "rows": 8469,
+      "unique_texts": 8325,
+      "duplicate_text_share": 0.017,
+      "mean_characters": 306.2,
+      "pii_columns_dropped": [
+        "Customer Name",
+        "Customer Email",
+        "Customer Age",
+        "Customer Gender"
+      ],
+      "complaint_type_distribution": {
+        "Returns & Refunds": 1752,
+        "Technical Issue": 1747,
+        "Billing": 1634
+      },
+      "complaint_type_labelled_share": 0.6061,
+      "complaint_type_conflicts": {
+        "texts_with_more_than_one_label": 30,
+        "unique_labelled_texts": 5075,
+        "share": 0.0059
+      },
+      "priority_distribution": {
+        "High": 4214,
+        "Medium": 2192,
+        "Low": 2063
+      },
+      "priority_labelled_share": 1.0,
+      "priority_conflicts": {
+        "texts_with_more_than_one_label": 78,
+        "unique_labelled_texts": 8325,
+        "share": 0.0094
+      },
+      "complaint_unmapped_types": [
+        "Cancellation request",
+        "Product inquiry"
+      ],
+      "priority_mapping": {
+        "Low": "Low",
+        "Medium": "Medium",
+        "High": "High",
+        "Critical": "High"
+      }
+    },
+    {
+      "key": "flipkart",
+      "title": "Flipkart Product Customer Reviews",
+      "url": "https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset",
+      "slug": "niraliivaghani/flipkart-product-customer-reviews-dataset",
+      "license": "not stated on the dataset page",
+      "dataset_updated": "2023-02-03",
+      "tasks": [
+        "sentiment"
+      ],
+      "note": null,
+      "label_source": "Sentiment column, as published by the dataset author (not independently verified)",
+      "status": "downloaded",
+      "file": "data/external/raw/niraliivaghani_flipkart-product-customer-reviews-dataset/Dataset-SA.csv",
+      "sha256": "76dbf0cd862347742506769d9c1e3c5b9bcbc540076474ec8a055a2f8b43a787",
+      "bytes": 33357584,
+      "rows": 205050,
+      "unique_texts": 10405,
+      "duplicate_text_share": 0.9493,
+      "mean_characters": 13.7,
+      "pii_columns_dropped": [],
+      "sentiment_distribution": {
+        "Positive": 166580,
+        "Negative": 28232,
+        "Neutral": 10238
+      },
+      "sentiment_labelled_share": 1.0,
+      "sentiment_conflicts": {
+        "texts_with_more_than_one_label": 218,
+        "unique_labelled_texts": 10405,
+        "share": 0.021
+      }
+    },
+    {
+      "key": "clothing",
+      "title": "Women's E-Commerce Clothing Reviews",
+      "url": "https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews",
+      "slug": "nicapotato/womens-ecommerce-clothing-reviews",
+      "license": "CC0: Public Domain",
+      "dataset_updated": "2018-08-14",
+      "tasks": [
+        "sentiment"
+      ],
+      "note": null,
+      "label_source": "derived heuristic: Rating >= 4 Positive, 3 Neutral, <= 2 Negative. This is not a human sentiment annotation.",
+      "status": "downloaded",
+      "file": "data/external/raw/nicapotato_womens-ecommerce-clothing-reviews/Womens Clothing E-Commerce Reviews.csv",
+      "sha256": "bd93cc515747ad1f87b8bc863c9e40da758509e6db6506a96d06976e61e36ee0",
+      "bytes": 8483448,
+      "rows": 22641,
+      "unique_texts": 22634,
+      "duplicate_text_share": 0.0003,
+      "mean_characters": 308.3,
+      "pii_columns_dropped": [],
+      "sentiment_distribution": {
+        "Positive": 17448,
+        "Neutral": 2823,
+        "Negative": 2370
+      },
+      "sentiment_labelled_share": 1.0,
+      "sentiment_conflicts": {
+        "texts_with_more_than_one_label": 0,
+        "unique_labelled_texts": 22634,
+        "share": 0.0
+      }
+    },
+    {
+      "key": "twitter",
+      "title": "Customer Support on Twitter",
+      "url": "https://www.kaggle.com/datasets/thoughtvector/customer-support-on-twitter",
+      "slug": "thoughtvector/customer-support-on-twitter",
+      "license": "CC BY-NC-SA 4.0 (non-commercial)",
+      "dataset_updated": "2017-12-03",
+      "tasks": [],
+      "note": "Over 3 million tweets. No sentiment, complaint or priority labels, so it can only serve as an unlabelled domain-shift sample. Not downloaded: size, and the non-commercial licence would restrict redistribution of any derived data.",
+      "label_source": "none",
+      "status": "not_downloaded",
+      "rows": null
+    }
+  ]
+}

@@ -107,6 +107,21 @@ published.
 Sentiment at 50% on three classes is near chance. This is the most important limitation in the project,
 and it is shown in the app rather than hidden.
 
+### External domain check (Kaggle)
+
+Shipped models replayed on three public datasets, one row per unique text, no retraining:
+
+| Task | Texts | Accuracy | Macro F1 [95% CI] |
+|---|---:|---:|---|
+| Sentiment — Flipkart reviews | 10,187 | 0.457 | 0.354 [0.345, 0.363] |
+| Sentiment — clothing reviews (rating heuristic) | 20,000 | 0.236 | 0.217 [0.211, 0.223] |
+| Complaint type — support tickets | 5,045 | 0.183 | 0.080 [0.076, 0.085] |
+| Priority — support tickets | 8,247 | 0.316 | 0.310 [0.300, 0.321] |
+
+Sentiment falls to 0.22–0.35 macro F1 on real review wording and complaint type is close to
+useless on ticket text. That is the clearest evidence that the in-domain scores come from template
+repetition. Dataset sources, licences and label rules: `docs/KAGGLE_DATASETS.md`.
+
 ### Review policy
 
 Priority confidence < **0.410** (coverage-derived, 20% of the holdout), top-two margin < 0.08, or
@@ -141,6 +156,8 @@ python src/evaluation/snapshot_baseline.py  # reports/baseline_v1.json (hashes v
 python src/evaluation/run_eval_v2.py        # reports/eval_v2.json + evaluation_report_v2.md
 python src/benchmark/run_benchmark.py       # candidates, ablations, probe, experiments.jsonl
 python src/evaluation/error_analysis.py     # reports/error_analysis.{json,md}
+python src/data/external_report.py --download  # Kaggle sets + reports/external_datasets.*
+python src/evaluation/run_external_eval.py  # reports/external_eval.{json,md}
 python -m pytest                            # tests
 ```
 
@@ -181,7 +198,7 @@ src/benchmark/                 candidates, ablations, experiment log
 migrations/                    Alembic (initial revision)
 configs/                       review policy, app metadata
 reports/                       v1 + v2 metrics, data quality, experiments, baseline hashes
-docs/                          audit, architecture, model card, dataset card, label policy,
+docs/                          audit, architecture, model card, dataset card, label policy, Kaggle sources,
                                limitations, testing, deployment, implementation tracker, release checklist
 tests/                         pytest suite (69 tests)
 data/sample_sanitized.csv      20-row sample for the bulk-CSV page

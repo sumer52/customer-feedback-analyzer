@@ -30,6 +30,9 @@ proves it. Written against the repository at the commit that added this file. St
 | 14 | Reproducibility and tracking | VERIFIED | Dataset hash in `docs/DATASET_CARD.md`; seeds in `src/evaluation/*.py`; `reports/experiments.jsonl`, `reports/baseline_v1.json` (artifact hashes), pinned `requirements*.txt`; commands in `README.md`. |
 | 15 | Privacy and responsible ML | VERIFIED | `src/data/validation.py::text_fingerprint`; `docs/DATASET_CARD.md`; logs exclude text (`api/main.py`); `MAX_TEXT_CHARS`, 200-record API batch limit, 1,000-row CSV limit; no external AI calls; `docs/LIMITATIONS.md`. |
 | 16 | Streamlit Cloud deployment prep | VERIFIED (local), BLOCKED (hosted) | `.streamlit/config.toml`, `packages.txt`, `Dockerfile`, `render.yaml`, `secrets`→env bridge in `app.py`, `docs/DEPLOYMENT.md`. No hosted URL: needs the user's Streamlit/Render/Neon accounts. |
+| K1 | Kaggle dataset integration | VERIFIED | `src/data/external_sources.py`, `src/data/external_report.py`, `reports/external_datasets.{json,md}`. Three public sets downloaded (tickets 8,469 rows; Flipkart 205,050; clothing 22,641); Twitter listed as not downloaded with the reason. Licences, hashes and label rules in `docs/KAGGLE_DATASETS.md`. Raw data stays in `data/external/` (git-ignored). |
+| K2 | Label rules for external data | VERIFIED | `docs/KAGGLE_DATASETS.md`: Critical → High; three of five ticket types map to this taxonomy and two are excluded, not forced; clothing sentiment is a stated rating heuristic; conflicting texts dropped and counted. `tests/test_external.py` (7 tests). |
+| K3 | External domain evaluation | VERIFIED | `src/evaluation/run_external_eval.py`, `reports/external_eval.{json,md}`: sentiment 0.354 / 0.217 macro F1, complaint type 0.080, priority 0.310, each with a 95% bootstrap interval. Shown on the Model performance page. Nothing retrained. |
 | 17 | Monitoring and quality follow-up | VERIFIED | `src/monitoring.py` (counts, invalid input, errors, latency, p95, model version), `/api/v1/metrics`; no raw text stored; no automatic retraining. `docs/LIMITATIONS.md` records the per-worker reset. |
 
 ## Deviations from the suggested layout
@@ -62,9 +65,9 @@ proves it. Written against the repository at the commit that added this file. St
 
 Counting the 17 phases as the denominator, with 11 gates reported separately:
 
-- Fully verified: **16 / 17** phases (94%): 1–15 and 17.
-- Partial: **0 / 17**.
-- Blocked: **1 / 17** (phase 16: files and local checks are done, the hosted run needs the user's accounts).
+- Fully verified: **19 / 20** tracked items (95%): phases 1–15, 17 and the three Kaggle items K1–K3.
+- Partial: **0 / 20**.
+- Blocked: **1 / 20** (phase 16: files and local checks are done, the hosted run needs the user's accounts).
 - Deferred: transformer candidates, SHAP/ANN attribution, PII redaction, fairness audit —
   documented in `docs/LIMITATIONS.md` §7 with the reason.
 - Gates: 10 PASS, 1 PARTIAL (F10, hosted deployment), 0 FAIL of 11.

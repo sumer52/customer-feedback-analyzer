@@ -23,6 +23,7 @@ the developer's `data/tickets.db` is never touched.
 | `test_policy.py` | Probability, margin, high-priority risk and missing-context review rules |
 | `test_explainability.py` | Contributions match the prediction, sign correctness, no raw prefixes |
 | `test_inference.py` | Contract keys, determinism, CSV mapping/aliases, routing, explanations |
+| `test_external.py` | External label rules (Critical → High, unmapped ticket types excluded), rating heuristic boundaries, PII drop list, missing dataset → `None`, conflicting labels counted, report handles a not-downloaded dataset |
 | `test_contract.py` | `PREDICTED`/`REVIEW_REQUIRED` status, blank and punctuation-only input, emoji and multilingual text, long text, batch status column, missing artifacts → `ModelUnavailable` → API 503 |
 | `test_tickets.py` | Create/read, lifecycle transitions, invalid transition, reviews, filters, pagination |
 | `test_api.py` | v1 + legacy routes, probabilities, validation without echo, batch limits, auth, 404/409, review separation |

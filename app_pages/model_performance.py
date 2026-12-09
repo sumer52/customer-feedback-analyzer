@@ -221,6 +221,81 @@ if benchmark:
         with st.expander("Transformer candidates: not evaluated"):
             st.dataframe(pd.DataFrame(skipped), width="stretch", hide_index=True)
 
+external = report("external_eval.json")
+if external:
+    section("External domain check (Kaggle datasets)")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "Task": task["name"],
+                    "Texts scored": task["texts_scored"],
+                    "Accuracy": round(task["metrics"]["accuracy"], 3),
+                    "Macro F1 [95% CI]": _interval(
+                        task["metrics"]["f1_macro"],
+                        (task["metrics"].get("ci_95") or {}).get("macro_f1"),
+                    ),
+                    "Mean confidence": round(task["metrics"]["mean_confidence"], 3),
+                }
+                for task in external["tasks"]
+            ]
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+    st.caption(
+        "Shipped models replayed on other domains. Each text is scored once and texts with "
+        "conflicting labels are dropped. Sentiment for the clothing reviews comes from a rating "
+        "heuristic, not a human label. Low scores here measure domain shift; nothing was retrained "
+        "on this data. Source and licence: Dataset information below."
+    )
+    with st.expander("Per-class external results"):
+        for task in external["tasks"]:
+            st.markdown(f"**{task['name']}** — {task['note']}")
+            metrics = task["metrics"]
+            ci = (metrics.get("ci_95") or {}).get("per_class", {})
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            "Class": label,
+                            "Precision": round(stats["precision"], 3),
+                            "Recall": round(stats["recall"], 3),
+                            "F1 [95% CI]": _interval(stats["f1"], ci.get(label, {}).get("f1")),
+                            "Support": stats["support"],
+                        }
+                        for label, stats in metrics["per_class"].items()
+                    ]
+                ),
+                width="stretch",
+                hide_index=True,
+            )
+
+external_sources = report("external_datasets.json")
+if external_sources:
+    section("Dataset information (external)")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "Dataset": entry["title"],
+                    "Licence": entry["license"],
+                    "Status": entry["status"],
+                    "Rows": entry.get("rows"),
+                    "Unique texts": entry.get("unique_texts"),
+                    "Label source": entry.get("label_source"),
+                }
+                for entry in external_sources["datasets"]
+            ]
+        ),
+        width="stretch",
+        hide_index=True,
+    )
+    st.caption(
+        "Downloads stay in data/external/ and are not committed. The Twitter set has no labels and "
+        "is not downloaded; see docs/KAGGLE_DATASETS.md."
+    )
+
 section("Known limitations")
 st.markdown(
     "- Priority is label-noise dominated (97.2% of texts multi-labelled); the ceiling is ~0.53 macro F1.\n"

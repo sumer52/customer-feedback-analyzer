@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:31:29+00:00",
+  "generated_at": "2026-12-09T02:44:52+00:00",
   "data": {
     "rows": 30000,
     "unique_texts": 2154,
@@ -1480,5 +1480,5 @@
     }
   },
   "contamination_note": "The six shipped artifacts were trained on the v1 split, so a share of the v2 test rows were seen during training. Treat these as an artifact replay, not a clean generalization estimate; see reports/nlp_benchmark_v2.json for the same recipes retrained on the v2 split.",
-  "runtime_seconds": 14.1
+  "runtime_seconds": 35.2
 }
