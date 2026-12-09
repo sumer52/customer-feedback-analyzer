@@ -59,6 +59,11 @@ rewards template recall. The out-of-template probe is the honest signal.
 | Priority — context | 0.492 | 0.475 | 0.011 |
 | Priority — Keras ANN | 0.480 | 0.442 | 0.003 |
 
+95% intervals come from a cluster bootstrap (1,000 resamples over the 70 test clusters): priority
+text-only 0.477 [0.457, 0.490], context 0.475 [0.457, 0.489], ANN 0.442 [0.417, 0.461]. Sentiment
+and complaint report [1.000, 1.000] because no holdout error occurred in those clusters; that is not
+a claim of zero error on new wording. The probe is that check.
+
 ### Priority ceiling
 
 | Reference | Accuracy | Macro F1 |

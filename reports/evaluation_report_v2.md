@@ -1,6 +1,6 @@
 # Evaluation Report v2 — near-duplicate-aware split
 
-Generated: 2026-12-04T18:31:30+00:00 · runtime 34.9s
+Generated: 2026-12-09T02:31:29+00:00 · runtime 14.1s
 
 ## Why this report exists
 
@@ -41,6 +41,55 @@ The shipped v1 numbers use a split that groups only *exact* feedback text. Becau
 | priority_text | 0.492 | 0.477 | 0.008 | 0.608 |
 | priority_context | 0.492 | 0.475 | 0.011 | 0.603 |
 | priority_ann | 0.480 | 0.442 | 0.003 | 0.615 |
+
+### Per-class 95% intervals (cluster bootstrap over char-TFIDF text clusters)
+
+1000 percentile resamples, seed 42. The resampling unit is the near-duplicate text cluster (70 clusters in the test split), not the row: rows repeat 2,154 template texts, so a row bootstrap would report intervals that are far too narrow. A zero-width interval (sentiment, complaint type) means no error occurred in these clusters, not that the model cannot fail on new wording: the out-of-template probe is that check.
+
+**sentiment** — macro F1 1.000 [1.000, 1.000]
+
+| Class | Support | Precision | Recall | F1 |
+|---|---:|---|---|---|
+| Negative | 2730 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Neutral | 1379 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Positive | 1913 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+
+**complaint_type** — macro F1 1.000 [1.000, 1.000]
+
+| Class | Support | Precision | Recall | F1 |
+|---|---:|---|---|---|
+| Billing | 604 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Customer Service | 832 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Delivery | 1394 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Packaging | 318 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Pricing | 294 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Product Quality | 1206 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Returns & Refunds | 585 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Technical Issue | 789 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+
+**priority_text** — macro F1 0.477 [0.457, 0.490]
+
+| Class | Support | Precision | Recall | F1 |
+|---|---:|---|---|---|
+| High | 2030 | 0.512 [0.481, 0.536] | 0.662 [0.534, 0.754] | 0.577 [0.509, 0.617] |
+| Low | 1970 | 0.512 [0.484, 0.541] | 0.550 [0.414, 0.658] | 0.530 [0.455, 0.582] |
+| Medium | 2022 | 0.417 [0.391, 0.441] | 0.264 [0.182, 0.358] | 0.323 [0.252, 0.386] |
+
+**priority_context** — macro F1 0.475 [0.457, 0.489]
+
+| Class | Support | Precision | Recall | F1 |
+|---|---:|---|---|---|
+| High | 2030 | 0.510 [0.481, 0.533] | 0.668 [0.547, 0.753] | 0.578 [0.516, 0.617] |
+| Low | 1970 | 0.514 [0.487, 0.542] | 0.561 [0.438, 0.660] | 0.537 [0.471, 0.585] |
+| Medium | 2022 | 0.413 [0.387, 0.438] | 0.247 [0.178, 0.331] | 0.309 [0.247, 0.368] |
+
+**priority_ann** — macro F1 0.442 [0.417, 0.461]
+
+| Class | Support | Precision | Recall | F1 |
+|---|---:|---|---|---|
+| High | 2030 | 0.512 [0.481, 0.540] | 0.641 [0.496, 0.747] | 0.569 [0.497, 0.612] |
+| Low | 1970 | 0.471 [0.437, 0.499] | 0.666 [0.548, 0.767] | 0.551 [0.499, 0.594] |
+| Medium | 2022 | 0.400 [0.357, 0.442] | 0.137 [0.069, 0.217] | 0.204 [0.118, 0.281] |
 
 ## v1 vs v2 (same frozen artifacts, different split)
 

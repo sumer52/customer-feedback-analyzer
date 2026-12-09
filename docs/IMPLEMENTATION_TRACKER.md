@@ -20,7 +20,7 @@ proves it. Written against the repository at the commit that added this file. St
 | 4 | Reproducible baselines | VERIFIED | `reports/eval_v2.json → dummies, ceiling, models`; `reports/nlp_benchmark_v2.json`; `reports/experiments.jsonl`. Dummy stratified 0.333 macro F1, most-frequent 0.164, TF-IDF + Logistic Regression 1.000 on sentiment/complaint and 0.475–0.477 on priority. LinearSVC and word+char variants logged. |
 | 5 | Feature engineering and ablations | VERIFIED | `reports/nlp_benchmark_v2.json → ablations`: priority text-only 0.457, context-only 0.336, combined 0.461 macro F1; High recall 0.672 / 0.448 / 0.675. All transforms live inside the pickled pipelines. |
 | 6 | Keras ANN experiment | VERIFIED | `reports/eval_v2.json → models.priority_ann`: 0.442 macro F1, ECE 0.003, slower and 20 MB heavier than Logistic Regression, so **not promoted**. `tests/test_smoke.py` reloads the `.keras` file; `tests/test_inference.py` covers the `FEEDBACK_ENABLE_ANN=0` path. |
-| 7 | Model evaluation | VERIFIED | `reports/evaluation_report_v2.md`, `reports/eval_v2.json`: accuracy, macro/weighted F1, per-class P/R/F1, support, confusion matrices, dummy comparison, ECE, Brier. No confidence intervals — named as a gap in `docs/LIMITATIONS.md`. |
+| 7 | Model evaluation | VERIFIED | `reports/evaluation_report_v2.md`, `reports/eval_v2.json`: accuracy, macro/weighted F1, per-class P/R/F1, support, confusion matrices, dummy comparison, ECE, Brier, and per-class 95% intervals from a cluster bootstrap (1000 resamples, 70 test clusters, seed 42); `tests/test_metrics.py` covers the bootstrap. |
 | 8 | Error analysis and slice testing | VERIFIED | `reports/error_analysis.md` / `.json`, `src/evaluation/error_analysis.py`: 20 privacy-safe examples per task. Priority 3,060 errors / 6,022 rows, 674 true-High predicted lower; sentiment 8/16 and complaint 4/16 on the probe. Fingerprints only, no raw text. |
 | 9 | Confidence, calibration, abstention | VERIFIED | `src/inference/policy.py`, `configs/review_policy.json` (0.4097 / 0.08 / 0.35); `reports/eval_v2.json → review_threshold.coverage`; `tests/test_policy.py` (5 tests). Threshold comes from coverage (20%), not accuracy tuning. |
 | 10 | Streamlit frontend | VERIFIED (UI not viewed in this session) | `app.py`, `app_pages/` with 7 pages; `ui/theme.py`. Page modules import and render without exceptions; `tests/test_smoke.py` loads artifacts and reports. Mobile layout and browser interaction were **not** re-checked in this session. |
@@ -73,5 +73,5 @@ Counting the 17 phases as the denominator, with 11 gates reported separately:
 
 1. Deploy the dashboard on Streamlit Community Cloud and the API on Render with Neon, following
    `docs/DEPLOYMENT.md`, then load both public URLs and record the result here.
-2. Optional: confidence intervals per class; a second out-of-template probe written by someone else
-   to test whether the 0.50 sentiment result holds.
+2. Optional: a second out-of-template probe written by someone else to test whether the 0.50
+   sentiment result holds.

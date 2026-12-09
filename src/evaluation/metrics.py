@@ -125,6 +125,87 @@ def threshold_for_coverage(confidences, target_flagged_share: float = 0.20) -> f
     return float(np.quantile(confidences, target_flagged_share))
 
 
+def per_class_bootstrap_ci(
+    y_true,
+    y_pred,
+    labels,
+    groups=None,
+    n_boot: int = 1000,
+    alpha: float = 0.05,
+    seed: int = 42,
+) -> dict:
+    """Percentile bootstrap intervals for per-class precision, recall, F1 and macro F1.
+
+    `groups` names the resampling unit. Rows that share a group move together, which is
+    what a text-cluster bootstrap needs: rows are repeats of 2,154 template texts, so
+    resampling rows independently would report intervals that are far too narrow.
+    """
+    y_true = np.asarray([str(value) for value in y_true], dtype=object)
+    y_pred = np.asarray([str(value) for value in y_pred], dtype=object)
+    labels = [str(label) for label in labels]
+    if len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred must have the same length")
+    if groups is None:
+        groups = np.arange(len(y_true))
+    groups = np.asarray(groups, dtype=object)
+    if len(groups) != len(y_true):
+        raise ValueError("groups must have one entry per row")
+
+    index_of = {label: i for i, label in enumerate(labels)}
+    true_idx = np.array([index_of.get(value, -1) for value in y_true], dtype=int)
+    pred_idx = np.array([index_of.get(value, -1) for value in y_pred], dtype=int)
+    keep = (true_idx >= 0) & (pred_idx >= 0)
+    true_idx, pred_idx = true_idx[keep], pred_idx[keep]
+    groups = groups[keep]
+
+    _, group_codes = np.unique(groups, return_inverse=True)
+    rows_by_group = [np.flatnonzero(group_codes == code) for code in range(group_codes.max() + 1)]
+    rng = np.random.default_rng(seed)
+    n_classes = len(labels)
+    samples = np.empty((n_boot, n_classes * 3 + 1), dtype=float)
+
+    for iteration in range(n_boot):
+        picked = rng.integers(0, len(rows_by_group), len(rows_by_group))
+        rows = np.concatenate([rows_by_group[group] for group in picked])
+        matrix = np.bincount(
+            true_idx[rows] * n_classes + pred_idx[rows], minlength=n_classes * n_classes
+        ).reshape(n_classes, n_classes)
+        diagonal = np.diag(matrix).astype(float)
+        predicted_total = matrix.sum(axis=0).astype(float)
+        actual_total = matrix.sum(axis=1).astype(float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            precision = diagonal / predicted_total
+            recall = diagonal / actual_total
+            f1 = 2 * precision * recall / (precision + recall)
+        samples[iteration, :n_classes] = precision
+        samples[iteration, n_classes:2 * n_classes] = recall
+        samples[iteration, 2 * n_classes:3 * n_classes] = f1
+        samples[iteration, -1] = np.nanmean(f1)
+
+    lower, upper = 100 * (alpha / 2), 100 * (1 - alpha / 2)
+
+    def interval(values) -> list[float | None]:
+        bounds = np.nanpercentile(values, [lower, upper])
+        return [None if not np.isfinite(bound) else round(float(bound), 4) for bound in bounds]
+
+    per_class = {
+        label: {
+            "precision": interval(samples[:, position]),
+            "recall": interval(samples[:, n_classes + position]),
+            "f1": interval(samples[:, 2 * n_classes + position]),
+        }
+        for position, label in enumerate(labels)
+    }
+    return {
+        "method": f"percentile bootstrap, {n_boot} resamples, {100 * (1 - alpha):.0f}% interval",
+        "seed": int(seed),
+        "groups": int(len(rows_by_group)),
+        "rows": int(len(true_idx)),
+        "per_class": per_class,
+        "macro_f1": interval(samples[:, -1]),
+    }
+
+
 def per_class_support(labels) -> dict:
     counts = defaultdict(int)
     for label in labels:

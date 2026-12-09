@@ -17,7 +17,7 @@ the developer's `data/tickets.db` is never touched.
 | Suite | Covers |
 |---|---|
 | `test_split.py` | Near-duplicate clustering, deterministic split, zero cross-split pairs ≥ 0.90 |
-| `test_metrics.py` | Hand-checked accuracy/macro F1, ECE, coverage, threshold quantile |
+| `test_metrics.py` | Hand-checked accuracy/macro F1, ECE, coverage, threshold quantile, deterministic cluster-bootstrap intervals that widen when groups are few |
 | `test_ceiling.py` | Hand-checked oracle and dummy baselines, entropy, masks |
 | `test_validation.py` | Schema, nulls, duplicate IDs, labels, categories, ranges, hashed conflicts |
 | `test_policy.py` | Probability, margin, high-priority risk and missing-context review rules |

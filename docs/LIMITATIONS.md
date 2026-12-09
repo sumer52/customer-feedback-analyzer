@@ -17,6 +17,10 @@ Paraphrase families survive the 0.90 cut, so holdout scores still overstate out-
 This is why the paraphrase probe exists and why 1.000 sentiment/complaint scores are not described as
 generalisation.
 
+The 95% intervals in `reports/evaluation_report_v2.md` use a cluster bootstrap over the same text
+clusters (1,000 resamples, 70 test clusters), so they cover template-family uncertainty. They do not
+cover wording outside those families — the probe in §3 is the check for that.
+
 ## 2. Priority is noise-limited
 
 97.2% of unique texts carry more than one priority label; mean within-text entropy is 0.878 nats of a

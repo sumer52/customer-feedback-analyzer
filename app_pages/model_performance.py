@@ -53,12 +53,28 @@ callout(
     tone="warn",
 )
 
+def _interval(point: float, bounds: list | None) -> str:
+    """`0.477 [0.463, 0.491]`, or the point alone when no interval exists."""
+    if not bounds or any(bound is None for bound in bounds):
+        return f"{point:.3f}"
+    return f"{point:.3f} [{bounds[0]:.3f}, {bounds[1]:.3f}]"
+
+
+def _ci_text(bounds: list | None) -> str:
+    """`[0.463, 0.491]`, or an em dash when the interval is missing."""
+    if not bounds or any(bound is None for bound in bounds):
+        return "—"
+    return f"[{bounds[0]:.3f}, {bounds[1]:.3f}]"
+
+
 section("Scores on the v2 holdout")
 rows = [
     {
         "Model": name,
         "Accuracy": round(metrics["accuracy"], 3),
-        "Macro F1": round(metrics["f1_macro"], 3),
+        "Macro F1 [95% CI]": _interval(
+            metrics["f1_macro"], (metrics.get("ci_95") or {}).get("macro_f1")
+        ),
         "ECE": round(metrics["ece_10_bins"], 3),
         "Brier": round(metrics["brier"], 3),
         "Rows": metrics["support"],
@@ -66,6 +82,18 @@ rows = [
     for name, metrics in v2["models"].items()
 ]
 st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+interval_meta = v2.get("confidence_interval")
+if interval_meta:
+    st.caption(
+        f"Intervals: {interval_meta['method']}, {interval_meta['resamples']} resamples, seed "
+        f"{interval_meta['seed']}. The resampling unit is the near-duplicate text cluster "
+        f"({interval_meta['test_groups']} clusters), not the row, because rows repeat 2,154 template "
+        "texts. A row bootstrap would give narrower, misleading intervals. A zero-width interval "
+        "means no error occurred in these clusters, not that the model cannot fail on new wording — "
+        "the probe below is that check."
+    )
+else:
+    st.caption("No confidence intervals in this report. Re-run `python src/evaluation/run_eval_v2.py`.")
 
 if baseline:
     section("v1 vs v2 (same frozen artifacts, different split)")
@@ -94,9 +122,19 @@ section("Per class and confusion matrices")
 tabs = st.tabs(list(v2["models"].keys()))
 for tab, (name, metrics) in zip(tabs, v2["models"].items()):
     with tab:
+        ci = (metrics.get("ci_95") or {}).get("per_class", {})
         per_class = pd.DataFrame(
             [
-                {"Class": label, **{key: round(value, 3) for key, value in stats.items()}}
+                {
+                    "Class": label,
+                    "Support": stats["support"],
+                    "Precision": round(stats["precision"], 3),
+                    "Precision 95% CI": _ci_text(ci.get(label, {}).get("precision")),
+                    "Recall": round(stats["recall"], 3),
+                    "Recall 95% CI": _ci_text(ci.get(label, {}).get("recall")),
+                    "F1": round(stats["f1"], 3),
+                    "F1 95% CI": _ci_text(ci.get(label, {}).get("f1")),
+                }
                 for label, stats in metrics["per_class"].items()
             ]
         )

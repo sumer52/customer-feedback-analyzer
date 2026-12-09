@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:31:30+00:00",
+  "generated_at": "2026-12-09T02:31:29+00:00",
   "data": {
     "rows": 30000,
     "unique_texts": 2154,
@@ -44,6 +44,13 @@
     "median": 0.8341029124979645,
     "share_above_0_90": 0.0,
     "share_above_0_80": 0.8837772397094431
+  },
+  "confidence_interval": {
+    "method": "cluster bootstrap over char-TFIDF text clusters",
+    "resamples": 1000,
+    "interval": "95% percentile",
+    "seed": 42,
+    "test_groups": 70
   },
   "ceiling": {
     "priority": {
@@ -693,7 +700,61 @@
       "support": 6022,
       "ece_10_bins": 0.007237932807201197,
       "brier": 9.894191907226972e-05,
-      "mean_confidence": 0.9927620671927988
+      "mean_confidence": 0.9927620671927988,
+      "ci_95": {
+        "method": "percentile bootstrap, 1000 resamples, 95% interval",
+        "seed": 42,
+        "groups": 70,
+        "rows": 6022,
+        "per_class": {
+          "Negative": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Neutral": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Positive": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "macro_f1": [
+          1.0,
+          1.0
+        ]
+      }
     },
     "complaint_type": {
       "accuracy": 1.0,
@@ -848,7 +909,131 @@
       "support": 6022,
       "ece_10_bins": 0.033416809706762626,
       "brier": 0.0016309338548485444,
-      "mean_confidence": 0.9665831902932374
+      "mean_confidence": 0.9665831902932374,
+      "ci_95": {
+        "method": "percentile bootstrap, 1000 resamples, 95% interval",
+        "seed": 42,
+        "groups": 70,
+        "rows": 6022,
+        "per_class": {
+          "Billing": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Customer Service": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Delivery": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Packaging": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Pricing": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Product Quality": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Returns & Refunds": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          },
+          "Technical Issue": {
+            "precision": [
+              1.0,
+              1.0
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "macro_f1": [
+          1.0,
+          1.0
+        ]
+      }
     },
     "priority_text": {
       "accuracy": 0.4916971105944869,
@@ -903,7 +1088,61 @@
       "support": 6022,
       "ece_10_bins": 0.008303678832153187,
       "brier": 0.6079099192351569,
-      "mean_confidence": 0.4853739622661347
+      "mean_confidence": 0.4853739622661347,
+      "ci_95": {
+        "method": "percentile bootstrap, 1000 resamples, 95% interval",
+        "seed": 42,
+        "groups": 70,
+        "rows": 6022,
+        "per_class": {
+          "High": {
+            "precision": [
+              0.4812,
+              0.5362
+            ],
+            "recall": [
+              0.5343,
+              0.7542
+            ],
+            "f1": [
+              0.5088,
+              0.617
+            ]
+          },
+          "Low": {
+            "precision": [
+              0.484,
+              0.541
+            ],
+            "recall": [
+              0.4142,
+              0.6584
+            ],
+            "f1": [
+              0.4551,
+              0.5821
+            ]
+          },
+          "Medium": {
+            "precision": [
+              0.3911,
+              0.4412
+            ],
+            "recall": [
+              0.1816,
+              0.3576
+            ],
+            "f1": [
+              0.2516,
+              0.3864
+            ]
+          }
+        },
+        "macro_f1": [
+          0.4565,
+          0.4903
+        ]
+      }
     },
     "priority_context": {
       "accuracy": 0.49186316838259714,
@@ -958,7 +1197,61 @@
       "support": 6022,
       "ece_10_bins": 0.010711966971191892,
       "brier": 0.6025365568136584,
-      "mean_confidence": 0.49062616930488967
+      "mean_confidence": 0.49062616930488967,
+      "ci_95": {
+        "method": "percentile bootstrap, 1000 resamples, 95% interval",
+        "seed": 42,
+        "groups": 70,
+        "rows": 6022,
+        "per_class": {
+          "High": {
+            "precision": [
+              0.4809,
+              0.5328
+            ],
+            "recall": [
+              0.5474,
+              0.7533
+            ],
+            "f1": [
+              0.5161,
+              0.6173
+            ]
+          },
+          "Low": {
+            "precision": [
+              0.4869,
+              0.5419
+            ],
+            "recall": [
+              0.4381,
+              0.6604
+            ],
+            "f1": [
+              0.4709,
+              0.5846
+            ]
+          },
+          "Medium": {
+            "precision": [
+              0.3866,
+              0.4384
+            ],
+            "recall": [
+              0.1781,
+              0.3306
+            ],
+            "f1": [
+              0.2474,
+              0.3683
+            ]
+          }
+        },
+        "macro_f1": [
+          0.4569,
+          0.4888
+        ]
+      }
     },
     "priority_ann": {
       "accuracy": 0.47990700763865823,
@@ -1013,7 +1306,61 @@
       "support": 6022,
       "ece_10_bins": 0.0032118632325457835,
       "brier": 0.6154197877663589,
-      "mean_confidence": 0.48178513089274694
+      "mean_confidence": 0.48178513089274694,
+      "ci_95": {
+        "method": "percentile bootstrap, 1000 resamples, 95% interval",
+        "seed": 42,
+        "groups": 70,
+        "rows": 6022,
+        "per_class": {
+          "High": {
+            "precision": [
+              0.4815,
+              0.5396
+            ],
+            "recall": [
+              0.4964,
+              0.7467
+            ],
+            "f1": [
+              0.4973,
+              0.6123
+            ]
+          },
+          "Low": {
+            "precision": [
+              0.437,
+              0.4995
+            ],
+            "recall": [
+              0.5476,
+              0.7668
+            ],
+            "f1": [
+              0.4987,
+              0.5941
+            ]
+          },
+          "Medium": {
+            "precision": [
+              0.3573,
+              0.4422
+            ],
+            "recall": [
+              0.0688,
+              0.2174
+            ],
+            "f1": [
+              0.1181,
+              0.2809
+            ]
+          }
+        },
+        "macro_f1": [
+          0.4169,
+          0.461
+        ]
+      }
     }
   },
   "priority_label_structure": {
@@ -1133,5 +1480,5 @@
     }
   },
   "contamination_note": "The six shipped artifacts were trained on the v1 split, so a share of the v2 test rows were seen during training. Treat these as an artifact replay, not a clean generalization estimate; see reports/nlp_benchmark_v2.json for the same recipes retrained on the v2 split.",
-  "runtime_seconds": 34.9
+  "runtime_seconds": 14.1
 }

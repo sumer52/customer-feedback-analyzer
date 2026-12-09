@@ -33,6 +33,7 @@ from src.evaluation.metrics import (  # noqa: E402
     classification_metrics,
     coverage_table,
     expected_calibration_error,
+    per_class_bootstrap_ci,
     threshold_for_coverage,
 )
 from src.evaluation.split import cluster_split_rows, max_cross_similarity  # noqa: E402
@@ -46,13 +47,15 @@ REVIEW_TARGET_SHARE = 0.20
 CONTEXT_COLUMNS = ["feedback_text", "channel", "customer_type", "order_value", "days_as_customer"]
 
 
-def _score(y_true, proba, labels) -> dict:
+def _score(y_true, proba, labels, groups=None) -> dict:
     proba = np.asarray(proba, dtype=float)
     predicted = [labels[int(i)] for i in proba.argmax(axis=1)]
     metrics = classification_metrics(y_true, predicted, labels=labels)
     metrics["ece_10_bins"] = expected_calibration_error(y_true, proba, labels)
     metrics["brier"] = brier_score(y_true, proba, labels)
     metrics["mean_confidence"] = float(proba.max(axis=1).mean())
+    if groups is not None:
+        metrics["ci_95"] = per_class_bootstrap_ci(y_true, predicted, labels, groups=groups)
     return metrics
 
 
@@ -74,6 +77,18 @@ def main() -> None:
     test_texts = df["feedback_text"].iloc[test_idx].tolist()
     train_texts = df["feedback_text"].iloc[train_idx].tolist()
 
+    # One resampling unit per near-duplicate cluster, so interval width reflects the
+    # 2,154 template families rather than the 30,000 repeated rows.
+    cluster_of_text = {
+        text: cluster_id
+        for cluster_id, members in enumerate(split["clusters"])
+        for text in (split["unique_texts"][index] for index in members)
+    }
+    row_groups = np.array(
+        [cluster_of_text[text] for text in df["feedback_text"]], dtype=int
+    )
+    test_groups = row_groups[test_idx]
+
     leakage = max_cross_similarity(
         list(dict.fromkeys(train_texts)), list(dict.fromkeys(test_texts))
     )
@@ -90,6 +105,13 @@ def main() -> None:
             **stats,
         },
         "leakage_check": leakage,
+        "confidence_interval": {
+            "method": "cluster bootstrap over char-TFIDF text clusters",
+            "resamples": 1000,
+            "interval": "95% percentile",
+            "seed": SEED,
+            "test_groups": int(len(set(test_groups.tolist()))),
+        },
         "ceiling": {},
         "dummies": {},
         "models": {},
@@ -122,19 +144,23 @@ def main() -> None:
     ):
         model = joblib.load(MODELS / filename)
         _, proba, classes = _predict_text_model(model, test_texts)
-        report["models"][name] = _score(y_test[target], proba, classes)
+        report["models"][name] = _score(y_test[target], proba, classes, groups=test_groups)
 
     context_model = joblib.load(MODELS / "priority_context_pipeline.joblib")
     proba = context_model.predict_proba(test_frame)
     classes = [str(c) for c in context_model.classes_]
-    report["models"]["priority_context"] = _score(y_test["priority"], proba, classes)
+    report["models"]["priority_context"] = _score(
+        y_test["priority"], proba, classes, groups=test_groups
+    )
 
     import tensorflow as tf  # imported lazily: slow on CPU
 
     ann = tf.keras.models.load_model(MODELS / "priority_ann.keras", compile=False)
     ann_classes = json.loads((MODELS / "priority_ann_classes.json").read_text(encoding="utf-8"))
     ann_proba = ann.predict(np.asarray(test_texts, dtype=object), batch_size=256, verbose=0)
-    report["models"]["priority_ann"] = _score(y_test["priority"], ann_proba, ann_classes)
+    report["models"]["priority_ann"] = _score(
+        y_test["priority"], ann_proba, ann_classes, groups=test_groups
+    )
 
     # ---- Review threshold derived from coverage, not accuracy ---------------
     context_conf = np.asarray(report["models"]["priority_context"]["mean_confidence"], dtype=float)
@@ -213,6 +239,13 @@ def main() -> None:
     print(json.dumps(summary, indent=2))
 
 
+def _interval(point: float, bounds: list | None) -> str:
+    """`0.477 [0.463, 0.491]`, or the point alone when no interval exists."""
+    if not bounds or any(bound is None for bound in bounds):
+        return f"{point:.3f}"
+    return f"{point:.3f} [{bounds[0]:.3f}, {bounds[1]:.3f}]"
+
+
 def _render_report(report: dict) -> str:
     split = report["split"]
     leak = report["leakage_check"]
@@ -278,6 +311,40 @@ def _render_report(report: dict) -> str:
             f"| {name} | {metrics['accuracy']:.3f} | {metrics['f1_macro']:.3f} | "
             f"{metrics['ece_10_bins']:.3f} | {metrics['brier']:.3f} |"
         )
+
+    interval_meta = report.get("confidence_interval")
+    if interval_meta:
+        lines += [
+            "",
+            f"### Per-class 95% intervals ({interval_meta['method']})",
+            "",
+            f"{interval_meta['resamples']} percentile resamples, seed {interval_meta['seed']}. The "
+            f"resampling unit is the near-duplicate text cluster ({interval_meta['test_groups']} "
+            "clusters in the test split), not the row: rows repeat 2,154 template texts, so a row "
+            "bootstrap would report intervals that are far too narrow. A zero-width interval "
+            "(sentiment, complaint type) means no error occurred in these clusters, not that the "
+            "model cannot fail on new wording: the out-of-template probe is that check.",
+        ]
+        for name, metrics in report["models"].items():
+            ci = metrics.get("ci_95")
+            if not ci:
+                continue
+            macro = _interval(metrics["f1_macro"], ci["macro_f1"])
+            lines += [
+                "",
+                f"**{name}** — macro F1 {macro}",
+                "",
+                "| Class | Support | Precision | Recall | F1 |",
+                "|---|---:|---|---|---|",
+            ]
+            for label, stats in metrics["per_class"].items():
+                bounds = ci["per_class"].get(label, {})
+                lines.append(
+                    f"| {label} | {stats['support']} | "
+                    f"{_interval(stats['precision'], bounds.get('precision'))} | "
+                    f"{_interval(stats['recall'], bounds.get('recall'))} | "
+                    f"{_interval(stats['f1'], bounds.get('f1'))} |"
+                )
 
     lines += [
         "",

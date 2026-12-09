@@ -7,6 +7,7 @@ from src.evaluation.metrics import (
     classification_metrics,
     coverage_table,
     expected_calibration_error,
+    per_class_bootstrap_ci,
     threshold_for_coverage,
 )
 
@@ -43,6 +44,43 @@ def test_threshold_for_coverage_flags_requested_share():
     confidences = np.linspace(0.05, 0.95, 100)
     threshold = threshold_for_coverage(confidences, 0.20)
     assert (confidences < threshold).mean() == pytest.approx(0.20, abs=0.02)
+
+
+def _ci_fixture():
+    y_true = ["High"] * 30 + ["Low"] * 30 + ["Medium"] * 30
+    y_pred = ["High"] * 24 + ["Low"] * 6 + ["Low"] * 26 + ["High"] * 4 + ["Medium"] * 22 + ["Low"] * 8
+    groups = [index // 10 for index in range(len(y_true))]
+    return y_true, y_pred, ["High", "Low", "Medium"], groups
+
+
+def test_bootstrap_ci_is_deterministic_and_ordered():
+    y_true, y_pred, labels, groups = _ci_fixture()
+    first = per_class_bootstrap_ci(y_true, y_pred, labels, groups=groups, n_boot=200, seed=7)
+    second = per_class_bootstrap_ci(y_true, y_pred, labels, groups=groups, n_boot=200, seed=7)
+    assert first == second
+    assert first["groups"] == 9
+    assert first["rows"] == 90
+    for label in labels:
+        low, high = first["per_class"][label]["f1"]
+        assert 0.0 <= low <= high <= 1.0
+    low, high = first["macro_f1"]
+    assert 0.0 <= low <= high <= 1.0
+
+
+def test_bootstrap_ci_is_wide_when_groups_are_few():
+    y_true, y_pred, labels, groups = _ci_fixture()
+    by_group = per_class_bootstrap_ci(y_true, y_pred, labels, groups=groups, n_boot=300, seed=7)
+    by_row = per_class_bootstrap_ci(
+        y_true, y_pred, labels, groups=list(range(len(y_true))), n_boot=300, seed=7
+    )
+    group_width = by_group["macro_f1"][1] - by_group["macro_f1"][0]
+    row_width = by_row["macro_f1"][1] - by_row["macro_f1"][0]
+    assert group_width > row_width
+
+
+def test_bootstrap_ci_rejects_mismatched_groups():
+    with pytest.raises(ValueError):
+        per_class_bootstrap_ci(["A", "B"], ["A", "B"], ["A", "B"], groups=[0])
 
 
 def test_coverage_table_reports_counts_and_accuracy():
