@@ -2,7 +2,7 @@
 
 An uncertainty-aware NLP and customer intelligence application for sentiment, complaint categorization, priority assessment and ticket review.
 
-[Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/feedback/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
+[Hosted Streamlit dashboard](https://customer-feedback-analyzergit-ehxftfxrzsa8zzntez6thx.streamlit.app/) · [Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/feedback/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
 
 ## Project snapshot
 
@@ -202,7 +202,7 @@ to require `X-API-Key` on data routes.
 
 The dashboard deploys to Streamlit Community Cloud and the API to a Render free web service. Exact steps,
 secrets, environment variables and the free-tier limits are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md);
-`render.yaml` is a ready blueprint. Nothing is deployed by this repository.
+`render.yaml` is a deployment blueprint. The separately hosted Streamlit dashboard is linked above; current clean-CI inference remains unverified. This repository does not automatically deploy either service.
 
 ## Project layout
 
