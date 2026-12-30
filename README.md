@@ -1,5 +1,14 @@
 # Customer Intelligence Platform
 
+## Portfolio overview and current scope
+
+[Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/feedback/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
+
+**Documented stack:** Python, scikit-learn, TensorFlow/Keras (ANN experiment), FastAPI, Streamlit, pandas, SQLAlchemy.
+
+**Status:** Documented NLP application; grouped evaluation and conflicting labels limit generalization. This documentation refresh does not constitute a new deployment or fresh end-to-end validation.
+
+
 Turn customer feedback into sentiment, complaint category and priority — with **probability
 distributions**, **human-review flags**, **linear explanations**, a **rule-based routing suggestion**, a
 **ticket workflow** and an **API** — on top of the supplied 30,000-row dataset.
