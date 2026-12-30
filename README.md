@@ -14,7 +14,10 @@ An uncertainty-aware NLP and customer intelligence application for sentiment, co
 
 **Explore the repository:** [Training/inference code](src/) · [API](api/) · [Tests](tests/) · [Evaluation reports](reports/)
 
-> Documentation and source manifest review only. Existing test results and deployment links are historical evidence; no new runtime verification or production promotion is implied.
+> Documentation and source manifest review only. Existing deployment links are references; no production promotion is implied.
+
+> [!WARNING]
+> **Current CI caveat:** The [30 December 2026 GitHub Actions run](https://github.com/sumer52/customer-feedback-analyzer/actions/runs/52708300692) reported 55 passed, 11 failed and 13 errors. The model-artifact loading path raised a TensorFlow-related `_tf_api_names` `AttributeError`. Current clean-CI inference is therefore not verified; the saved results below are historical.
 
 
 Turn customer feedback into sentiment, complaint category and priority — with **probability
