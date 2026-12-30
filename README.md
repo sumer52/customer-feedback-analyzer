@@ -1,12 +1,20 @@
-# Customer Intelligence Platform
+# Customer Feedback Analyzer — Customer Intelligence Platform
 
-## Portfolio overview and current scope
+An uncertainty-aware NLP and customer intelligence application for sentiment, complaint categorization, priority assessment and ticket review.
 
 [Project case study](https://sumer-ai-engineering-lab.vercel.app/projects/feedback/) · [Developer portfolio](https://sumer-ai-engineering-lab.vercel.app/)
 
-**Documented stack:** Python, scikit-learn, TensorFlow/Keras (ANN experiment), FastAPI, Streamlit, pandas, SQLAlchemy.
+## Project snapshot
 
-**Status:** Documented NLP application; grouped evaluation and conflicting labels limit generalization. This documentation refresh does not constitute a new deployment or fresh end-to-end validation.
+| Area | Overview |
+| --- | --- |
+| **Engineering focus** | Text pipelines, leakage-aware evaluation, label-noise analysis, probability estimates, human review, dashboard and REST API. |
+| **Technology stack** | Python, scikit-learn, TensorFlow/Keras (ANN experiment), FastAPI, Streamlit, pandas, SQLAlchemy. |
+| **Current scope** | Educational NLP application with documented dataset and grouped-evaluation limitations. Priority outputs need human review. |
+
+**Explore the repository:** [Training/inference code](src/) · [API](api/) · [Tests](tests/) · [Evaluation reports](reports/)
+
+> Documentation and source manifest review only. Existing test results and deployment links are historical evidence; no new runtime verification or production promotion is implied.
 
 
 Turn customer feedback into sentiment, complaint category and priority — with **probability
